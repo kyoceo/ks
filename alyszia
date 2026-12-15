@@ -1,0 +1,621 @@
+--========================================================--
+--                  T21 SYSTEM (FLOATING)
+--   Smooth chase    No teleport    Noclip    Auto repeat
+--========================================================--
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TextChatService = game:GetService("TextChatService")
+
+local player = Players.LocalPlayer
+
+--========================================================--
+-- MASTER HANDLER CONFIG (Main Handler Override)
+--========================================================--
+local masterHandlers = {
+    ["queenrosee172"] = true,
+}
+
+--========================================================--
+-- USER-SPECIFIC CUSTOMIZATION CONFIG
+--========================================================--
+local customConfigs = {
+    ["craken696"] = { prefix = "c", title = "r System" },
+    ["MKU48U"] = { prefix = "k", title = "k System" },
+    ["MCT48T"] = { prefix = "s", title = "s System" },
+    ["miso_matchapuri"] = { prefix = "y", title = "y System" },
+    ["treezeekk"] = { prefix = "s", title = "s System" },
+    ["roblox_user_4058510147"] = { prefix = "s", title = "r System" },
+    ["aly_jxhn"] = { prefix = "a", title = "a System" },
+    ["thegoatdangerr"] = { prefix = "r", title = "r System" },
+    ["queenrosee172"] = { prefix = "r", title = "r System" },
+    ["fanling_1711"] = { prefix = "f", title = "f System" },
+    ["bons_vx"] = { prefix = "a", title = "a System" },
+}
+
+local defaultConfig = { prefix = "T21", title = "T21 SYSTEM" }
+local userConfig = customConfigs[player.Name] or defaultConfig
+
+local SCRIPT_PREFIX = userConfig.prefix
+local SCRIPT_TITLE = userConfig.title
+
+--========================================================--
+-- USERNAME CHECK (Guard Clause)
+--========================================================--
+local allowedUsers = {
+    ["craken696"] = true,
+    ["MKU48U"] = true,
+    ["MCT48T"] = true,
+    ["miso_matchapuri"] = true,
+    ["queenrosee172"] = true,
+    ["treezeekk"] = true,
+    ["roblox_user_4058510147"] = true,
+    ["aly_jxhn"] = true,
+    ["thegoatdangerr"] = true,
+    ["fanling_1711"] = true,
+    ["bons_vx"] = true,
+}
+
+if not allowedUsers[player.Name] then
+    return
+end
+
+--========================================================--
+-- CHAT SYSTEM SETUP (Safe Execution)
+--========================================================--
+local isLegacyChat = TextChatService.ChatVersion == Enum.ChatVersion.LegacyChatService
+
+local function chat(msg)
+    pcall(function()
+        if isLegacyChat then
+            local replicatedChat = ReplicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+            if replicatedChat then
+                local sayMessageRequest = replicatedChat:FindFirstChild("SayMessageRequest")
+                if sayMessageRequest then
+                    sayMessageRequest:FireServer(msg, "All")
+                end
+            end
+        else
+            local channels = TextChatService:FindFirstChild("TextChannels")
+            if channels then
+                local general = channels:FindFirstChild("RBXGeneral")
+                if general then
+                    general:SendAsync(msg)
+                end
+            end
+        end
+    end)
+end
+
+--========================================================--
+-- STATE & CONFIGURATION VARIABLES
+--========================================================--
+local parentPlayer = player
+local followConnection = nil
+local spectateConnection = nil
+
+-- States
+local mode = "idle"
+local attackTarget = nil
+local spectateTarget = nil
+local panicMode = false
+local scriptActive = true
+
+-- Dynamic Spawn Point Tracking (0s cooldown)
+local SPAWN_UPDATE_INTERVAL = 0
+local spawnFollowActive = false
+local spawnFollowTarget = nil
+local spawnPointCFrame = nil
+local spawnTrackerToken = 0
+
+-- Movement & Combat Settings
+local FLOAT_HEIGHT = 0
+local MOVE_STEP = 1000000
+local HITBOX_SIZE = 100
+local BLOCK_ENABLED = false
+local PREDICT_ENABLED = false
+local PREDICT_FACTOR = 0.20
+local loopKillTargetName = nil
+
+-- Auto Combat Settings
+local m1Active = true
+local m2Active = false
+local COMBAT_COOLDOWN = 0
+
+-- Destroy & 3D Sphere Orbit Settings
+local destroyTarget = nil
+local DESTROY_RADIUS = 6          -- Sphere radius around target ("<prefix> destroyradius <num>")
+local DESTROY_SPEED = 0.1          -- Loop update interval ("<prefix> destroyspeed <num>")
+local DESTROY_CYCLE_TIME = 1     -- Seconds orbiting before dropping to void
+local DESTROY_ORBIT_SPEED = 8      -- Angular speed across sphere ("<prefix> destroyorbitspeed <num>")
+local SPHERE_SPIN_SPEED = 1000  -- Multi-axis 3D avatar spin speed ("<prefix> destroyspinspeed <num>")
+local SPHERE_VERTICAL_DRIFT = 2.4  -- Speed ratio for shifting latitude across the sphere
+local SPHERE_MIN_ELEVATION = -0.75 -- ~ -43 deg (prevents scraping too deep underground)
+local SPHERE_MAX_ELEVATION = 1.15  -- ~ +66 deg (overhead arc)
+local ORBIT_SPEED = 6
+local orbitAngle = 0
+local spherePhase = 0
+local spinAngle = 0
+local savedOrbitSpeed = ORBIT_SPEED
+
+-- Internal State
+local lastCommand = nil
+local immunePlayers = {}
+local attackLoopActive = false
+local destroyLoopActive = false
+local lastKnownTargetPos = nil
+
+-- Assigners & Controllers
+local assigners = {
+    ["queenrosee172"] = true,
+}
+assigners[player.Name] = true
+
+local function isController(plr)
+    return allowedUsers[plr.Name] or assigners[plr.Name] or masterHandlers[plr.Name] or plr == parentPlayer
+end
+
+--========================================================--
+-- PLAYER FIND (Unlimited Range / Cached Fallback)
+--========================================================--
+local cachedPlayers = {}
+
+for _, plr in ipairs(Players:GetPlayers()) do
+    cachedPlayers[plr.Name:lower()] = plr
+    if plr.DisplayName then
+        cachedPlayers[plr.DisplayName:lower()] = plr
+    end
+end
+
+Players.PlayerAdded:Connect(function(plr)
+    cachedPlayers[plr.Name:lower()] = plr
+    task.spawn(function()
+        while not plr.DisplayName do
+            task.wait(0.1)
+        end
+        cachedPlayers[plr.DisplayName:lower()] = plr
+    end)
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
+    cachedPlayers[plr.Name:lower()] = nil
+    if plr.DisplayName then
+        cachedPlayers[plr.DisplayName:lower()] = nil
+    end
+end)
+
+local function findPlayerByFuzzy(str)
+    str = str:lower()
+
+    for key, plr in pairs(cachedPlayers) do
+        if key:find(str) then
+            return plr
+        end
+    end
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr.Name:lower():find(str) or (plr.DisplayName and plr.DisplayName:lower():find(str)) then
+            return plr
+        end
+    end
+
+    return nil
+end
+
+--========================================================--
+-- POSITION & DYNAMIC SPAWN POINT HELPERS
+--========================================================--
+local function getTargetPosition(target)
+    if target and target.Character then
+        local hrp = target.Character:FindFirstChild("HumanoidRootPart")
+        if hrp then
+            return hrp.Position
+        else
+            local success, pos = pcall(function()
+                return target.Character:GetPivot().Position
+            end)
+            if success then return pos end
+        end
+    end
+    return nil
+end
+
+local function applySpawnCFrameToCharacter(char, cf)
+    if not char or not cf then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 5)
+    if not hrp then return end
+    pcall(function()
+        char:PivotTo(cf)
+        hrp.AssemblyLinearVelocity = Vector3.zero
+        hrp.AssemblyAngularVelocity = Vector3.zero
+    end)
+end
+
+local function stopSpawnTracker()
+    spawnTrackerToken = spawnTrackerToken + 1
+    spawnFollowActive = false
+    spawnFollowTarget = nil
+    spawnPointCFrame = nil
+end
+
+local function startSpawnTracker(target)
+    if not scriptActive or not target then return end
+    stopSpawnTracker()
+
+    spawnFollowActive = true
+    spawnFollowTarget = target
+    local currentToken = spawnTrackerToken
+
+    local initialPos = getTargetPosition(target) or lastKnownTargetPos
+    if initialPos then
+        lastKnownTargetPos = initialPos
+        spawnPointCFrame = CFrame.new(initialPos + Vector3.new(0, FLOAT_HEIGHT, 0))
+    end
+
+    task.spawn(function()
+        while scriptActive and spawnFollowActive and spawnTrackerToken == currentToken do
+            local pos = getTargetPosition(spawnFollowTarget)
+            if pos then
+                lastKnownTargetPos = pos
+                spawnPointCFrame = CFrame.new(pos + Vector3.new(0, FLOAT_HEIGHT, 0))
+            elseif lastKnownTargetPos then
+                spawnPointCFrame = CFrame.new(lastKnownTargetPos + Vector3.new(0, FLOAT_HEIGHT, 0))
+            end
+            task.wait(SPAWN_UPDATE_INTERVAL)
+        end
+    end)
+end
+
+--========================================================--
+-- SPECTATOR CAMERA CONTROL (FREE CAMERA + PERSISTENT)
+--========================================================--
+local lastSpectateSubject = nil
+
+local function getPlayerSpectatePart(targetPlr)
+    local tChar = targetPlr and targetPlr.Character
+    if not tChar then return nil end
+    return tChar:FindFirstChild("HumanoidRootPart")
+        or tChar:FindFirstChild("Head")
+        or tChar.PrimaryPart
+        or tChar:FindFirstChildWhichIsA("BasePart")
+end
+
+local function applySpectateSubject(targetPlr, force)
+    if not targetPlr then return end
+    local camera = workspace.CurrentCamera
+    if not camera then return end
+
+    if camera.CameraType ~= Enum.CameraType.Custom then
+        camera.CameraType = Enum.CameraType.Custom
+    end
+
+    local anchorPart = getPlayerSpectatePart(targetPlr)
+    if anchorPart and (force or camera.CameraSubject ~= anchorPart or lastSpectateSubject ~= anchorPart) then
+        camera.CameraSubject = anchorPart
+        lastSpectateSubject = anchorPart
+    end
+end
+
+local function startSpectating(targetPlr)
+    if not scriptActive or not targetPlr then return end
+    spectateTarget = targetPlr
+    lastSpectateSubject = nil
+
+    if spectateConnection then
+        spectateConnection:Disconnect()
+        spectateConnection = nil
+    end
+
+    applySpectateSubject(spectateTarget, true)
+
+    spectateConnection = RunService.RenderStepped:Connect(function()
+        if not scriptActive or not spectateTarget then
+            if spectateConnection then
+                spectateConnection:Disconnect()
+                spectateConnection = nil
+            end
+            return
+        end
+        applySpectateSubject(spectateTarget, false)
+    end)
+end
+
+local function stopSpectating()
+    spectateTarget = nil
+    lastSpectateSubject = nil
+    if spectateConnection then
+        spectateConnection:Disconnect()
+        spectateConnection = nil
+    end
+
+    local camera = workspace.CurrentCamera
+    if camera then
+        camera.CameraType = Enum.CameraType.Custom
+        local char = player.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if hum then
+            camera.CameraSubject = hum
+        elseif hrp then
+            camera.CameraSubject = hrp
+        end
+    end
+end
+
+player.CharacterAdded:Connect(function(newChar)
+    if not scriptActive then return end
+
+    if spawnFollowActive and spawnPointCFrame then
+        task.spawn(function()
+            applySpawnCFrameToCharacter(newChar, spawnPointCFrame)
+        end)
+    end
+
+    if spectateTarget then
+        lastSpectateSubject = nil
+        task.defer(function()
+            if scriptActive and spectateTarget then
+                applySpectateSubject(spectateTarget, true)
+            end
+        end)
+    else
+        local hum = newChar:WaitForChild("Humanoid", 5)
+        local camera = workspace.CurrentCamera
+        if camera and hum then
+            camera.CameraType = Enum.CameraType.Custom
+            camera.CameraSubject = hum
+        end
+    end
+end)
+
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+    if scriptActive and spectateTarget then
+        lastSpectateSubject = nil
+        applySpectateSubject(spectateTarget, true)
+    end
+end)
+
+--========================================================--
+-- NOCLIP & HITBOX CONTROL
+--========================================================--
+RunService.Stepped:Connect(function()
+    if not scriptActive then return end
+    local char = player.Character
+    if not char then return end
+    for _, part in ipairs(char:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.CanCollide = false
+        end
+    end
+end)
+
+local function updateHitboxes()
+    if not scriptActive then return end
+    for _, plr in ipairs(Players:GetPlayers()) do
+        local char = plr.Character
+        if char and char:FindFirstChild("HumanoidRootPart") then
+            if plr ~= parentPlayer and not immunePlayers[plr] and not assigners[plr.Name] then
+                char.HumanoidRootPart.Size = Vector3.new(HITBOX_SIZE, HITBOX_SIZE, HITBOX_SIZE)
+            else
+                char.HumanoidRootPart.Size = Vector3.new(1, 4, 1)
+            end
+        end
+    end
+end
+
+--========================================================--
+-- MOVEMENT & PREDICTION
+--========================================================--
+local function smoothMove(hrp, targetPos, customCFrame)
+    if not scriptActive then return end
+    local dir = targetPos - hrp.Position
+    local mag = dir.Magnitude
+    if mag < 0.001 then
+        if customCFrame then
+            hrp.CFrame = customCFrame
+        end
+        return
+    end
+    dir = dir.Unit
+    local step = math.min(MOVE_STEP, mag)
+    local newPos = hrp.Position + dir * step
+
+    if customCFrame then
+        hrp.CFrame = customCFrame
+    else
+        hrp.CFrame = CFrame.new(newPos)
+    end
+end
+
+local function getPredictedPosition(hrp, targetHRP)
+    if not PREDICT_ENABLED then
+        return targetHRP.Position
+    end
+
+    local distance = (hrp.Position - targetHRP.Position).Magnitude
+    if distance <= 20 then
+        local velocity = Vector3.new(targetHRP.Velocity.X, 0, targetHRP.Velocity.Z)
+        return targetHRP.Position + (velocity * PREDICT_FACTOR)
+    else
+        return targetHRP.Position
+    end
+end
+
+local function destroyTargetPlayer(dt)
+    if not scriptActive or not destroyTarget then return end
+    local char = player.Character
+    if not char then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    local pos = getTargetPosition(destroyTarget)
+    if not hrp or not pos then return end
+
+    orbitAngle = orbitAngle + (ORBIT_SPEED * dt)
+    spherePhase = spherePhase + (ORBIT_SPEED * SPHERE_VERTICAL_DRIFT * dt)
+    spinAngle = (spinAngle + (SPHERE_SPIN_SPEED * dt)) % (math.pi * 2)
+
+    local wave = math.sin(spherePhase)
+    local elevation = SPHERE_MIN_ELEVATION + ((wave + 1) * 0.5) * (SPHERE_MAX_ELEVATION - SPHERE_MIN_ELEVATION)
+
+    local cosElev = math.cos(elevation)
+    local sinElev = math.sin(elevation)
+
+    local offset = Vector3.new(
+        math.cos(orbitAngle) * cosElev * DESTROY_RADIUS,
+        (sinElev * DESTROY_RADIUS) + FLOAT_HEIGHT,
+        math.sin(orbitAngle) * cosElev * DESTROY_RADIUS
+    )
+
+    local desiredPos = pos + offset
+    -- Spins horizontally (Y), pitches up/down (X), and rolls diagonally / \ (Z)
+    local spinCFrame = CFrame.new(desiredPos) * CFrame.Angles(spinAngle * 0.85, spinAngle, spinAngle * 0.65)
+
+    smoothMove(hrp, desiredPos, spinCFrame)
+end
+
+--========================================================--
+-- AUTO M1 / M2 / BLOCK LOOPS
+--========================================================--
+task.spawn(function()
+    while true do
+        if scriptActive and m1Active then
+            pcall(function()
+                ReplicatedStorage.CombatRemote:FireServer("M1")
+            end)
+        end
+        task.wait(COMBAT_COOLDOWN)
+    end
+end)
+
+task.spawn(function()
+    while true do
+        if scriptActive and m2Active then
+            pcall(function()
+                ReplicatedStorage.CombatRemote:FireServer("M2")
+            end)
+        end
+        task.wait(COMBAT_COOLDOWN)
+    end
+end)
+
+task.spawn(function()
+    while true do
+        if scriptActive and BLOCK_ENABLED then
+            ReplicatedStorage.CombatRemote:FireServer("Block")
+            task.wait(0)
+            ReplicatedStorage.CombatRemote:FireServer("Block")
+        end
+        task.wait(0)
+    end
+end)
+
+--========================================================--
+-- VOID & CONTROL UTILITIES
+--========================================================--
+local function moveToVoidQuickly()
+    if not scriptActive then return end
+    local localChar = player.Character or player.CharacterAdded:Wait()
+    local rootPart = localChar:WaitForChild("HumanoidRootPart", 5)
+    if not rootPart then return end
+
+    if localChar:FindFirstChild("VoidRunning") then
+        localChar.VoidRunning:Destroy()
+    end
+
+    local marker = Instance.new("BoolValue")
+    marker.Name = "VoidRunning"
+    marker.Parent = localChar
+
+    for _, part in ipairs(localChar:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.CanCollide = false
+        end
+    end
+
+    local fallSpeed = 2000
+    local connection
+
+    connection = RunService.RenderStepped:Connect(function(deltaTime)
+        if not scriptActive or not localChar or not localChar.Parent or not rootPart.Parent or not marker.Parent then
+            if connection then connection:Disconnect() end
+            return
+        end
+
+        localChar:PivotTo(localChar:GetPivot() - Vector3.new(0, fallSpeed * deltaTime, 0))
+        rootPart.AssemblyLinearVelocity = Vector3.new(0, -fallSpeed, 0)
+
+        if rootPart.Position.Y < -500 then
+            if connection then connection:Disconnect() end
+            marker:Destroy()
+        end
+    end)
+
+    task.wait(0.6)
+end
+
+local function stopFollowing()
+    stopSpawnTracker()
+    if followConnection then followConnection:Disconnect() end
+    followConnection = nil
+    stopSpectating()
+    mode = "stop"
+    attackTarget = nil
+    destroyTarget = nil
+    loopKillTargetName = nil
+    attackLoopActive = false
+    destroyLoopActive = false
+    ORBIT_SPEED = savedOrbitSpeed
+end
+
+local function killScript()
+    scriptActive = false
+    stopFollowing()
+    m1Active = false
+    m2Active = false
+    BLOCK_ENABLED = false
+    chat(SCRIPT_PREFIX .. " Script killed by Master Handler.")
+end
+
+--========================================================--
+-- FOLLOW LOOP (Unlimited Range Distance Tracker)
+--========================================================--
+local lastTick = tick()
+
+local function startFollowing()
+    if not scriptActive then return end
+    if followConnection then followConnection:Disconnect() end
+
+    followConnection = RunService.Heartbeat:Connect(function()
+        if not scriptActive then
+            if followConnection then followConnection:Disconnect() end
+            return
+        end
+
+        local now = tick()
+        local dt = now - lastTick
+        lastTick = now
+
+        if panicMode then return end
+        local char = player.Character
+        if not char then return end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+
+        updateHitboxes()
+
+        if mode == "destroy" and destroyTarget then
+            destroyTargetPlayer(dt)
+            task.wait(DESTROY_SPEED)
+            return
+        end
+
+        if mode == "attack" and attackTarget then
+            local tChar = attackTarget.Character
+            if tChar and tChar:FindFirstChild("HumanoidRootPart") then
+                local tHRP = tChar.HumanoidRootPart
+                lastKnownTargetPos = tHRP.Position
+                local predicted = getPredictedPosition(hrp, tHRP)
+                local pos = predicted + Vector3.new(0, FLOAT_HEIGHT, 0)
+                smoothMove(hrp, pos)
+            elseif tChar then
+                local succ
