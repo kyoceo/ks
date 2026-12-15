@@ -618,4 +618,316 @@ local function startFollowing()
                 local pos = predicted + Vector3.new(0, FLOAT_HEIGHT, 0)
                 smoothMove(hrp, pos)
             elseif tChar then
-                local succ
+                local success, pivotPos = pcall(function() return tChar:GetPivot().Position end)
+                if success then
+                    lastKnownTargetPos = pivotPos
+                    smoothMove(hrp, pivotPos + Vector3.new(0, FLOAT_HEIGHT, 0))
+                end
+            elseif lastKnownTargetPos then
+                smoothMove(hrp, lastKnownTargetPos + Vector3.new(0, FLOAT_HEIGHT, 0))
+            end
+            return
+        end
+
+        if mode == "idle" and parentPlayer.Character then
+            local pHRP = parentPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if pHRP then
+                smoothMove(hrp, pHRP.Position + Vector3.new(0, FLOAT_HEIGHT, 8))
+            end
+        end
+    end)
+end
+
+--========================================================--
+-- ATTACK & DESTROY LOOP ROUTINES
+--========================================================--
+local function runCustomAttackLoop(target)
+    if attackLoopActive then return end
+    destroyLoopActive = false
+    attackLoopActive = true
+    attackTarget = target
+    destroyTarget = nil
+    mode = "attack"
+    lastKnownTargetPos = getTargetPosition(target)
+    startSpawnTracker(target)
+    startSpectating(target)
+
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.Health = 0
+    end
+
+    local newChar = player.CharacterAdded:Wait()
+    task.wait(0)
+    if spawnFollowActive and spawnPointCFrame then
+        applySpawnCFrameToCharacter(newChar, spawnPointCFrame)
+    end
+    moveToVoidQuickly()
+
+    task.spawn(function()
+        while scriptActive and attackLoopActive and attackTarget do
+            startFollowing()
+
+            local elapsed = 0
+            while elapsed < 3.5 and scriptActive and attackLoopActive and attackTarget do
+                task.wait(0.1)
+                elapsed = elapsed + 0.1
+            end
+
+            if not scriptActive or not attackLoopActive then break end
+
+            if followConnection then followConnection:Disconnect() end
+            moveToVoidQuickly()
+        end
+    end)
+end
+
+local function runCustomDestroyLoop(target)
+    if destroyLoopActive then return end
+    attackLoopActive = false
+    destroyLoopActive = true
+    attackTarget = nil
+    destroyTarget = target
+    savedOrbitSpeed = ORBIT_SPEED
+    ORBIT_SPEED = DESTROY_ORBIT_SPEED
+    mode = "destroy"
+    lastKnownTargetPos = getTargetPosition(target)
+    startSpawnTracker(target)
+    startSpectating(target)
+
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.Health = 0
+    end
+
+    local newChar = player.CharacterAdded:Wait()
+    task.wait(0)
+    if spawnFollowActive and spawnPointCFrame then
+        applySpawnCFrameToCharacter(newChar, spawnPointCFrame)
+    end
+    moveToVoidQuickly()
+
+    task.spawn(function()
+        while scriptActive and destroyLoopActive and destroyTarget do
+            startFollowing()
+
+            local elapsed = 0
+            while elapsed < DESTROY_CYCLE_TIME and scriptActive and destroyLoopActive and destroyTarget do
+                task.wait(0.1)
+                elapsed = elapsed + 0.1
+            end
+
+            if not scriptActive or not destroyLoopActive then break end
+
+            if followConnection then followConnection:Disconnect() end
+            moveToVoidQuickly()
+        end
+    end)
+end
+
+--========================================================--
+-- COMMAND HANDLER
+--========================================================--
+local function runCommand(cmd)
+    if not scriptActive then return end
+    lastCommand = cmd
+
+    if cmd.type == "idle" then
+        attackLoopActive = false
+        destroyLoopActive = false
+        stopSpawnTracker()
+        stopSpectating()
+        ORBIT_SPEED = savedOrbitSpeed
+        mode = "idle"
+        startFollowing()
+
+    elseif cmd.type == "attack" then
+        runCustomAttackLoop(cmd.target)
+
+    elseif cmd.type == "destroy" then
+        runCustomDestroyLoop(cmd.target)
+
+    elseif cmd.type == "stop" then
+        stopFollowing()
+
+    elseif cmd.type == "height" then
+        FLOAT_HEIGHT = cmd.val
+
+    elseif cmd.type == "immune" then
+        immunePlayers[cmd.target] = true
+
+    elseif cmd.type == "unimmune" then
+        immunePlayers[cmd.target] = nil
+
+    elseif cmd.type == "block" then
+        BLOCK_ENABLED = cmd.val
+
+    elseif cmd.type == "reset" then
+        attackLoopActive = false
+        destroyLoopActive = false
+        ORBIT_SPEED = savedOrbitSpeed
+        local char = player.Character
+        if char and char:FindFirstChild("Humanoid") then
+            char.Humanoid.Health = 0
+        end
+
+    elseif cmd.type == "predict" then
+        PREDICT_ENABLED = cmd.val
+
+    elseif cmd.type == "loopkill" then
+        runCustomAttackLoop(cmd.target)
+
+    elseif cmd.type == "unloopkill" then
+        stopFollowing()
+    end
+end
+
+--========================================================--
+-- CHAT LISTENER (MOBILE & PC FRIENDLY)
+--========================================================--
+local function processMessage(plr, msg)
+    if not scriptActive or not msg then return end
+
+    local m = msg:match("^%s*(.-)%s*$"):lower()
+    local prefix = SCRIPT_PREFIX:lower()
+
+    if not m:find("^" .. prefix) then
+        return
+    end
+
+    if not isController(plr) and plr ~= parentPlayer then return end
+
+    if m == prefix .. " kill" and masterHandlers[plr.Name] then
+        killScript()
+        return
+    end
+
+    if assigners[plr.Name] or allowedUsers[plr.Name] or masterHandlers[plr.Name] then
+        local controlPattern = "^" .. prefix .. "%s+(.-)%s+controll$"
+        local t = m:match(controlPattern)
+        if t then
+            local found = findPlayerByFuzzy(t)
+            if found then
+                parentPlayer = found
+            end
+            return
+        end
+    end
+
+    if m == prefix .. " idle" then runCommand({ type = "idle" }) end
+    if m == prefix .. " stop" then runCommand({ type = "stop" }) end
+
+    local attackPattern = "^" .. prefix .. "%s+attack%s+(.+)$"
+    local a = m:match(attackPattern)
+    if a then
+        local found = findPlayerByFuzzy(a)
+        if found then
+            task.spawn(function()
+                runCommand({ type = "attack", target = found })
+            end)
+        end
+    end
+
+    local heightPattern = "^" .. prefix .. "%s+height%s+([%-%d]+)$"
+    local h = m:match(heightPattern)
+    if h then runCommand({ type = "height", val = tonumber(h) }) end
+
+    local immunePattern = "^" .. prefix .. "%s+immune%s+(.+)$"
+    local im = m:match(immunePattern)
+    if im then
+        local found = findPlayerByFuzzy(im)
+        if found then runCommand({ type = "immune", target = found }) end
+    end
+
+    local unimmunePattern = "^" .. prefix .. "%s+unimmune%s+(.+)$"
+    local uim = m:match(unimmunePattern)
+    if uim then
+        local found = findPlayerByFuzzy(uim)
+        if found then runCommand({ type = "unimmune", target = found }) end
+    end
+
+    if m == prefix .. " block on" then runCommand({ type = "block", val = true }) end
+    if m == prefix .. " block off" then runCommand({ type = "block", val = false }) end
+
+    if m == prefix .. " m1 on" then m1Active = true end
+    if m == prefix .. " m1 off" then m1Active = false end
+    if m == prefix .. " m2 on" then m2Active = true end
+    if m == prefix .. " m2 off" then m2Active = false end
+
+    if m == prefix .. " reset" then
+        runCommand({ type = "reset" })
+    end
+
+    if m == prefix .. " predict on" then runCommand({ type = "predict", val = true }) end
+    if m == prefix .. " predict off" then runCommand({ type = "predict", val = false }) end
+
+    local loopKillPattern = "^" .. prefix .. "%s+loopkill%s+(.+)$"
+    local lk = m:match(loopKillPattern)
+    if lk then
+        local found = findPlayerByFuzzy(lk)
+        if found then runCommand({ type = "loopkill", target = found }) end
+    end
+    if m == prefix .. " unloopkill" then runCommand({ type = "unloopkill" }) end
+
+    local destroyPattern = "^" .. prefix .. "%s+destroy%s+(.+)$"
+    local d = m:match(destroyPattern)
+    if d then
+        local found = findPlayerByFuzzy(d)
+        if found then
+            task.spawn(function()
+                runCommand({ type = "destroy", val = true, target = found })
+            end)
+        end
+    end
+
+    local destroyRadiusPattern = "^" .. prefix .. "%s+destroyradius%s+(%d+)$"
+    local dr = m:match(destroyRadiusPattern)
+    if dr then
+        DESTROY_RADIUS = tonumber(dr)
+    end
+
+    local destroySpeedPattern = "^" .. prefix .. "%s+destroyspeed%s+(%d+)$"
+    local ds = m:match(destroySpeedPattern)
+    if ds then
+        DESTROY_SPEED = tonumber(ds) / 100
+    end
+
+    local destroyOrbitSpeedPattern = "^" .. prefix .. "%s+destroyorbitspeed%s+(%d+)$"
+    local dos = m:match(destroyOrbitSpeedPattern)
+    if dos then
+        DESTROY_ORBIT_SPEED = tonumber(dos)
+        if destroyLoopActive then
+            ORBIT_SPEED = DESTROY_ORBIT_SPEED
+        end
+    end
+
+    local destroySpinSpeedPattern = "^" .. prefix .. "%s+destroyspinspeed%s+(%d+)$"
+    local dss = m:match(destroySpinSpeedPattern)
+    if dss then
+        SPHERE_SPIN_SPEED = tonumber(dss)
+    end
+
+    if m == prefix .. " destroy off" then
+        stopFollowing()
+    end
+end
+
+-- 1. Legacy Chat Connections
+for _, p in ipairs(Players:GetPlayers()) do
+    p.Chatted:Connect(function(msg) processMessage(p, msg) end)
+end
+Players.PlayerAdded:Connect(function(p)
+    p.Chatted:Connect(function(msg) processMessage(p, msg) end)
+end)
+
+-- 2. Modern TextChatService Connection (Fixes Mobile Chat)
+pcall(function()
+    TextChatService.MessageReceived:Connect(function(textChatMessage)
+        if textChatMessage.TextSource then
+            local sender = Players:GetPlayerByUserId(textChatMessage.TextSource.UserId)
+            if sender then
+                processMessage(sender, textChatMessage.Text)
+            end
+        end
+    end)
+end)
