@@ -1,1465 +1,1306 @@
--- Gui to Lua
--- Version: 3.2
-
--- Instances:
-
-local CeoGuiSysten = Instance.new("ScreenGui")
-local MainGuiFrame = Instance.new("Frame")
-local UICorner = Instance.new("UICorner")
-local MainGuiImage = Instance.new("ImageLabel")
-local UICorner_2 = Instance.new("UICorner")
-local MainGuiName = Instance.new("TextLabel")
-local UICorner_3 = Instance.new("UICorner")
-local OptionFrame = Instance.new("ScrollingFrame")
-local UICorner_4 = Instance.new("UICorner")
-local MenuFrameButton = Instance.new("TextButton")
-local UICorner_5 = Instance.new("UICorner")
-local AutoFrameButton = Instance.new("TextButton")
-local UICorner_6 = Instance.new("UICorner")
-local MenuFrame = Instance.new("ScrollingFrame")
-local UICorner_7 = Instance.new("UICorner")
-local AutoFrame = Instance.new("ScrollingFrame")
-local UICorner_8 = Instance.new("UICorner")
-local AutoM1TextLabel = Instance.new("TextLabel")
-local UICorner_9 = Instance.new("UICorner")
-local AutoM1Button = Instance.new("TextButton")
-local UICorner_10 = Instance.new("UICorner")
-local AutoBlockTextLabel = Instance.new("TextLabel")
-local UICorner_11 = Instance.new("UICorner")
-local AutoBlockButton = Instance.new("TextButton")
-local UICorner_12 = Instance.new("UICorner")
-local AutoResetTextLabel = Instance.new("TextLabel")
-local UICorner_13 = Instance.new("UICorner")
-local AutoResetButton = Instance.new("TextButton")
-local UICorner_14 = Instance.new("UICorner")
-local AutoVoidTextLabel = Instance.new("TextLabel")
-local UICorner_15 = Instance.new("UICorner")
-local AutoVoidButton = Instance.new("TextButton")
-local UICorner_16 = Instance.new("UICorner")
-local VoidDropCount = Instance.new("TextBox")
-local UICorner_17 = Instance.new("UICorner")
-local VoidDropSpeed = Instance.new("TextBox")
-local UICorner_18 = Instance.new("UICorner")
-local VoidDropDelay = Instance.new("TextBox")
-local UICorner_19 = Instance.new("UICorner")
-local AutoVoidDescriptionTextLabel = Instance.new("TextLabel")
-local UICorner_20 = Instance.new("UICorner")
-local AutoWeaponTextLabel = Instance.new("TextLabel")
-local UICorner_21 = Instance.new("UICorner")
-local AutoAxeTextLabel = Instance.new("TextLabel")
-local UICorner_22 = Instance.new("UICorner")
-local AutoAxeButton = Instance.new("TextButton")
-local UICorner_23 = Instance.new("UICorner")
-local AutoShortSwordTextLabel = Instance.new("TextLabel")
-local UICorner_24 = Instance.new("UICorner")
-local AutoShortSwordButton = Instance.new("TextButton")
-local UICorner_25 = Instance.new("UICorner")
-local AutoKatanaTextLabel = Instance.new("TextLabel")
-local UICorner_26 = Instance.new("UICorner")
-local AutoKatanaButton = Instance.new("TextButton")
-local UICorner_27 = Instance.new("UICorner")
-local AutoShovelTextLabel = Instance.new("TextLabel")
-local UICorner_28 = Instance.new("UICorner")
-local AutoShovelButton = Instance.new("TextButton")
-local UICorner_29 = Instance.new("UICorner")
-local AutoRutypipeTextLabel = Instance.new("TextLabel")
-local UICorner_30 = Instance.new("UICorner")
-local AutoRustypipeButton = Instance.new("TextButton")
-local UICorner_31 = Instance.new("UICorner")
-
---Properties:
-
-CeoGuiSysten.Name = "CeoGuiSysten"
-CeoGuiSysten.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
-CeoGuiSysten.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-
-MainGuiFrame.Name = "MainGuiFrame"
-MainGuiFrame.Parent = CeoGuiSysten
-MainGuiFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-MainGuiFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
-MainGuiFrame.BorderSizePixel = 0
-MainGuiFrame.Position = UDim2.new(0.336884975, 0, 0.341987252, 0)
-MainGuiFrame.Size = UDim2.new(0, 500, 0, 250)
-
-UICorner.CornerRadius = UDim.new(0, 10)
-UICorner.Parent = MainGuiFrame
-
-MainGuiImage.Name = "MainGuiImage"
-MainGuiImage.Parent = MainGuiFrame
-MainGuiImage.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-MainGuiImage.BorderColor3 = Color3.fromRGB(0, 0, 0)
-MainGuiImage.BorderSizePixel = 0
-MainGuiImage.Size = UDim2.new(0, 500, 0, 250)
-MainGuiImage.Image = "rbxassetid://129661036792100"
-
-UICorner_2.CornerRadius = UDim.new(0, 10)
-UICorner_2.Parent = MainGuiImage
-
-MainGuiName.Name = "MainGuiName"
-MainGuiName.Parent = MainGuiFrame
-MainGuiName.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-MainGuiName.BackgroundTransparency = 1.000
-MainGuiName.BorderColor3 = Color3.fromRGB(0, 0, 0)
-MainGuiName.BorderSizePixel = 0
-MainGuiName.Position = UDim2.new(-0.000989990192, 0, -0.0032082519, 0)
-MainGuiName.Size = UDim2.new(0, 113, 0, 35)
-MainGuiName.Font = Enum.Font.SourceSans
-MainGuiName.Text = "Ceo Gui System"
-MainGuiName.TextColor3 = Color3.fromRGB(0, 0, 0)
-MainGuiName.TextSize = 14.000
-
-UICorner_3.CornerRadius = UDim.new(0, 10)
-UICorner_3.Parent = MainGuiName
-
-OptionFrame.Name = "OptionFrame"
-OptionFrame.Parent = MainGuiFrame
-OptionFrame.Active = true
-OptionFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-OptionFrame.BackgroundTransparency = 0.500
-OptionFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
-OptionFrame.BorderSizePixel = 0
-OptionFrame.Position = UDim2.new(-0.00200000009, 0, 0.136000007, 0)
-OptionFrame.Size = UDim2.new(0, 112, 0, 216)
-
-UICorner_4.CornerRadius = UDim.new(0, 0)
-UICorner_4.Parent = OptionFrame
-
-MenuFrameButton.Name = "MenuFrameButton"
-MenuFrameButton.Parent = OptionFrame
-MenuFrameButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-MenuFrameButton.BackgroundTransparency = 0.500
-MenuFrameButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-MenuFrameButton.BorderSizePixel = 0
-MenuFrameButton.Position = UDim2.new(0.0983570665, -1, 0, 5)
-MenuFrameButton.Size = UDim2.new(0, 85, 0, 20)
-MenuFrameButton.Font = Enum.Font.SourceSans
-MenuFrameButton.Text = "Menu"
-MenuFrameButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-MenuFrameButton.TextSize = 14.000
-
-UICorner_5.Parent = MenuFrameButton
-
-AutoFrameButton.Name = "AutoFrameButton"
-AutoFrameButton.Parent = OptionFrame
-AutoFrameButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoFrameButton.BackgroundTransparency = 0.500
-AutoFrameButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoFrameButton.BorderSizePixel = 0
-AutoFrameButton.Position = UDim2.new(0.0983570665, -1, -0.00800000038, 35)
-AutoFrameButton.Size = UDim2.new(0, 85, 0, 20)
-AutoFrameButton.Font = Enum.Font.SourceSans
-AutoFrameButton.Text = "Auto"
-AutoFrameButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoFrameButton.TextSize = 14.000
-
-UICorner_6.Parent = AutoFrameButton
-
-MenuFrame.Name = "MenuFrame"
-MenuFrame.Parent = MainGuiFrame
-MenuFrame.Active = true
-MenuFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-MenuFrame.BackgroundTransparency = 0.500
-MenuFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
-MenuFrame.BorderSizePixel = 0
-MenuFrame.Position = UDim2.new(0.224000007, 0, 0.136000365, 0)
-MenuFrame.Size = UDim2.new(0, 388, 0, 216)
-MenuFrame.Visible = false
-
-UICorner_7.CornerRadius = UDim.new(0, 0)
-UICorner_7.Parent = MenuFrame
-
-AutoFrame.Name = "AutoFrame"
-AutoFrame.Parent = MainGuiFrame
-AutoFrame.Active = true
-AutoFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-AutoFrame.BackgroundTransparency = 0.500
-AutoFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoFrame.BorderSizePixel = 0
-AutoFrame.Position = UDim2.new(0.224000007, 0, -0.420000136, 139)
-AutoFrame.Size = UDim2.new(0, 389, 0, 216)
-AutoFrame.CanvasPosition = Vector2.new(0, 84)
-
-UICorner_8.CornerRadius = UDim.new(0, 0)
-UICorner_8.Parent = AutoFrame
-
-AutoM1TextLabel.Name = "AutoM1TextLabel"
-AutoM1TextLabel.Parent = AutoFrame
-AutoM1TextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoM1TextLabel.BackgroundTransparency = 0.500
-AutoM1TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoM1TextLabel.BorderSizePixel = 0
-AutoM1TextLabel.Position = UDim2.new(0.0180412363, 0, 0.00800000038, 0)
-AutoM1TextLabel.Size = UDim2.new(0, 228, 0, 20)
-AutoM1TextLabel.Font = Enum.Font.SourceSans
-AutoM1TextLabel.Text = "Auto M1"
-AutoM1TextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoM1TextLabel.TextSize = 14.000
-
-UICorner_9.CornerRadius = UDim.new(0, 10)
-UICorner_9.Parent = AutoM1TextLabel
-
-AutoM1Button.Name = "AutoM1Button"
-AutoM1Button.Parent = AutoM1TextLabel
-AutoM1Button.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoM1Button.BackgroundTransparency = 0.500
-AutoM1Button.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoM1Button.BorderSizePixel = 0
-AutoM1Button.Position = UDim2.new(1.13505423, -1, -1.70800018, 35)
-AutoM1Button.Size = UDim2.new(0, 85, 0, 20)
-AutoM1Button.Font = Enum.Font.SourceSans
-AutoM1Button.Text = "Start"
-AutoM1Button.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoM1Button.TextSize = 14.000
-
-UICorner_10.Parent = AutoM1Button
-
-AutoBlockTextLabel.Name = "AutoBlockTextLabel"
-AutoBlockTextLabel.Parent = AutoFrame
-AutoBlockTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoBlockTextLabel.BackgroundTransparency = 0.500
-AutoBlockTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoBlockTextLabel.BorderSizePixel = 0
-AutoBlockTextLabel.Position = UDim2.new(0.0180412363, 0, 0.0610000007, 0)
-AutoBlockTextLabel.Size = UDim2.new(0, 228, 0, 20)
-AutoBlockTextLabel.Font = Enum.Font.SourceSans
-AutoBlockTextLabel.Text = "Auto Block"
-AutoBlockTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoBlockTextLabel.TextSize = 14.000
-
-UICorner_11.CornerRadius = UDim.new(0, 10)
-UICorner_11.Parent = AutoBlockTextLabel
-
-AutoBlockButton.Name = "AutoBlockButton"
-AutoBlockButton.Parent = AutoBlockTextLabel
-AutoBlockButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoBlockButton.BackgroundTransparency = 0.500
-AutoBlockButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoBlockButton.BorderSizePixel = 0
-AutoBlockButton.Position = UDim2.new(1.13505423, -1, -1.70800018, 35)
-AutoBlockButton.Size = UDim2.new(0, 85, 0, 20)
-AutoBlockButton.Font = Enum.Font.SourceSans
-AutoBlockButton.Text = "Start"
-AutoBlockButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoBlockButton.TextSize = 14.000
-
-UICorner_12.Parent = AutoBlockButton
-
-AutoResetTextLabel.Name = "AutoResetTextLabel"
-AutoResetTextLabel.Parent = AutoFrame
-AutoResetTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoResetTextLabel.BackgroundTransparency = 0.500
-AutoResetTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoResetTextLabel.BorderSizePixel = 0
-AutoResetTextLabel.Position = UDim2.new(0.0180412363, 0, 0.115000002, 0)
-AutoResetTextLabel.Size = UDim2.new(0, 228, 0, 20)
-AutoResetTextLabel.Font = Enum.Font.SourceSans
-AutoResetTextLabel.Text = "Reset"
-AutoResetTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoResetTextLabel.TextSize = 14.000
-
-UICorner_13.CornerRadius = UDim.new(0, 10)
-UICorner_13.Parent = AutoResetTextLabel
-
-AutoResetButton.Name = "AutoResetButton"
-AutoResetButton.Parent = AutoResetTextLabel
-AutoResetButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoResetButton.BackgroundTransparency = 0.500
-AutoResetButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoResetButton.BorderSizePixel = 0
-AutoResetButton.Position = UDim2.new(1.13505423, -1, -1.70800018, 35)
-AutoResetButton.Size = UDim2.new(0, 85, 0, 20)
-AutoResetButton.Font = Enum.Font.SourceSans
-AutoResetButton.Text = "Click"
-AutoResetButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoResetButton.TextSize = 14.000
-
-UICorner_14.Parent = AutoResetButton
-
-AutoVoidTextLabel.Name = "AutoVoidTextLabel"
-AutoVoidTextLabel.Parent = AutoFrame
-AutoVoidTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoVoidTextLabel.BackgroundTransparency = 0.500
-AutoVoidTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoVoidTextLabel.BorderSizePixel = 0
-AutoVoidTextLabel.Position = UDim2.new(0.0180412363, 0, 0.175999999, 0)
-AutoVoidTextLabel.Size = UDim2.new(0, 227, 0, 20)
-AutoVoidTextLabel.Font = Enum.Font.SourceSans
-AutoVoidTextLabel.Text = "Auto Void"
-AutoVoidTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoVoidTextLabel.TextSize = 14.000
-
-UICorner_15.CornerRadius = UDim.new(0, 10)
-UICorner_15.Parent = AutoVoidTextLabel
-
-AutoVoidButton.Name = "AutoVoidButton"
-AutoVoidButton.Parent = AutoVoidTextLabel
-AutoVoidButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoVoidButton.BackgroundTransparency = 0.500
-AutoVoidButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoVoidButton.BorderSizePixel = 0
-AutoVoidButton.Position = UDim2.new(1.13519442, -1, -1.75800014, 35)
-AutoVoidButton.Size = UDim2.new(0, 85, 0, 20)
-AutoVoidButton.Font = Enum.Font.SourceSans
-AutoVoidButton.Text = "Start"
-AutoVoidButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoVoidButton.TextSize = 14.000
-
-UICorner_16.Parent = AutoVoidButton
-
-VoidDropCount.Name = "VoidDropCount"
-VoidDropCount.Parent = AutoVoidButton
-VoidDropCount.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-VoidDropCount.BackgroundTransparency = 0.500
-VoidDropCount.BorderColor3 = Color3.fromRGB(0, 0, 0)
-VoidDropCount.BorderSizePixel = 0
-VoidDropCount.Position = UDim2.new(-3.02352953, 0, 1.60000002, 0)
-VoidDropCount.Size = UDim2.new(0, 110, 0, 20)
-VoidDropCount.Font = Enum.Font.SourceSans
-VoidDropCount.Text = "Count"
-VoidDropCount.TextColor3 = Color3.fromRGB(0, 0, 0)
-VoidDropCount.TextSize = 14.000
-
-UICorner_17.CornerRadius = UDim.new(0, 10)
-UICorner_17.Parent = VoidDropCount
-
-VoidDropSpeed.Name = "VoidDropSpeed"
-VoidDropSpeed.Parent = AutoVoidButton
-VoidDropSpeed.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-VoidDropSpeed.BackgroundTransparency = 0.500
-VoidDropSpeed.BorderColor3 = Color3.fromRGB(0, 0, 0)
-VoidDropSpeed.BorderSizePixel = 0
-VoidDropSpeed.Position = UDim2.new(-1.63529408, 0, 1.60000002, 0)
-VoidDropSpeed.Size = UDim2.new(0, 110, 0, 20)
-VoidDropSpeed.Font = Enum.Font.SourceSans
-VoidDropSpeed.Text = "Speed"
-VoidDropSpeed.TextColor3 = Color3.fromRGB(0, 0, 0)
-VoidDropSpeed.TextSize = 14.000
-
-UICorner_18.CornerRadius = UDim.new(0, 10)
-UICorner_18.Parent = VoidDropSpeed
-
-VoidDropDelay.Name = "VoidDropDelay"
-VoidDropDelay.Parent = AutoVoidButton
-VoidDropDelay.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-VoidDropDelay.BackgroundTransparency = 0.500
-VoidDropDelay.BorderColor3 = Color3.fromRGB(0, 0, 0)
-VoidDropDelay.BorderSizePixel = 0
-VoidDropDelay.Position = UDim2.new(-0.294117659, 0, 1.60000002, 0)
-VoidDropDelay.Size = UDim2.new(0, 110, 0, 20)
-VoidDropDelay.Font = Enum.Font.SourceSans
-VoidDropDelay.Text = "Delay"
-VoidDropDelay.TextColor3 = Color3.fromRGB(0, 0, 0)
-VoidDropDelay.TextSize = 14.000
-
-UICorner_19.CornerRadius = UDim.new(0, 10)
-UICorner_19.Parent = VoidDropDelay
-
-AutoVoidDescriptionTextLabel.Name = "AutoVoidDescriptionTextLabel"
-AutoVoidDescriptionTextLabel.Parent = AutoVoidTextLabel
-AutoVoidDescriptionTextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-AutoVoidDescriptionTextLabel.BackgroundTransparency = 0.500
-AutoVoidDescriptionTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoVoidDescriptionTextLabel.BorderSizePixel = 0
-AutoVoidDescriptionTextLabel.Position = UDim2.new(0.247701094, 0, 3.1500001, 0)
-AutoVoidDescriptionTextLabel.Size = UDim2.new(0, 261, 0, 46)
-AutoVoidDescriptionTextLabel.Font = Enum.Font.SourceSans
-AutoVoidDescriptionTextLabel.Text = "Count: 3-10, Speed: 1k up, Delay: 05-4 max"
-AutoVoidDescriptionTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoVoidDescriptionTextLabel.TextSize = 14.000
-
-UICorner_20.Parent = AutoVoidDescriptionTextLabel
-
-AutoWeaponTextLabel.Name = "AutoWeaponTextLabel"
-AutoWeaponTextLabel.Parent = AutoFrame
-AutoWeaponTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoWeaponTextLabel.BackgroundTransparency = 0.500
-AutoWeaponTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoWeaponTextLabel.BorderSizePixel = 0
-AutoWeaponTextLabel.Position = UDim2.new(0.0160072148, 0, 0.409679919, 0)
-AutoWeaponTextLabel.Size = UDim2.new(0, 341, 0, 20)
-AutoWeaponTextLabel.Font = Enum.Font.SourceSans
-AutoWeaponTextLabel.Text = "Auto Weapon"
-AutoWeaponTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoWeaponTextLabel.TextSize = 14.000
-
-UICorner_21.CornerRadius = UDim.new(0, 10)
-UICorner_21.Parent = AutoWeaponTextLabel
-
-AutoAxeTextLabel.Name = "AutoAxeTextLabel"
-AutoAxeTextLabel.Parent = AutoWeaponTextLabel
-AutoAxeTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoAxeTextLabel.BackgroundTransparency = 0.500
-AutoAxeTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoAxeTextLabel.BorderSizePixel = 0
-AutoAxeTextLabel.Position = UDim2.new(0.00525296107, 0, 1.60000002, 0)
-AutoAxeTextLabel.Size = UDim2.new(0, 226, 0, 20)
-AutoAxeTextLabel.Font = Enum.Font.SourceSans
-AutoAxeTextLabel.Text = "Axe"
-AutoAxeTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoAxeTextLabel.TextSize = 14.000
-
-UICorner_22.CornerRadius = UDim.new(0, 10)
-UICorner_22.Parent = AutoAxeTextLabel
-
-AutoAxeButton.Name = "AutoAxeButton"
-AutoAxeButton.Parent = AutoAxeTextLabel
-AutoAxeButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoAxeButton.BackgroundTransparency = 0.500
-AutoAxeButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoAxeButton.BorderSizePixel = 0
-AutoAxeButton.Position = UDim2.new(1.13274336, 0, -0.100000001, 0)
-AutoAxeButton.Size = UDim2.new(0, 85, 0, 22)
-AutoAxeButton.Font = Enum.Font.SourceSans
-AutoAxeButton.Text = "Start"
-AutoAxeButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoAxeButton.TextSize = 14.000
-
-UICorner_23.CornerRadius = UDim.new(0, 10)
-UICorner_23.Parent = AutoAxeButton
-
-AutoShortSwordTextLabel.Name = "AutoShortSwordTextLabel"
-AutoShortSwordTextLabel.Parent = AutoWeaponTextLabel
-AutoShortSwordTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoShortSwordTextLabel.BackgroundTransparency = 0.500
-AutoShortSwordTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoShortSwordTextLabel.BorderSizePixel = 0
-AutoShortSwordTextLabel.Position = UDim2.new(0.00525296107, 0, 2.9000001, 0)
-AutoShortSwordTextLabel.Size = UDim2.new(0, 226, 0, 20)
-AutoShortSwordTextLabel.Font = Enum.Font.SourceSans
-AutoShortSwordTextLabel.Text = "ShortSword"
-AutoShortSwordTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoShortSwordTextLabel.TextSize = 14.000
-
-UICorner_24.CornerRadius = UDim.new(0, 10)
-UICorner_24.Parent = AutoShortSwordTextLabel
-
-AutoShortSwordButton.Name = "AutoShortSwordButton"
-AutoShortSwordButton.Parent = AutoShortSwordTextLabel
-AutoShortSwordButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoShortSwordButton.BackgroundTransparency = 0.500
-AutoShortSwordButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoShortSwordButton.BorderSizePixel = 0
-AutoShortSwordButton.Position = UDim2.new(1.13274336, 0, -0.100000001, 0)
-AutoShortSwordButton.Size = UDim2.new(0, 85, 0, 22)
-AutoShortSwordButton.Font = Enum.Font.SourceSans
-AutoShortSwordButton.Text = "Start"
-AutoShortSwordButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoShortSwordButton.TextSize = 14.000
-
-UICorner_25.CornerRadius = UDim.new(0, 10)
-UICorner_25.Parent = AutoShortSwordButton
-
-AutoKatanaTextLabel.Name = "AutoKatanaTextLabel"
-AutoKatanaTextLabel.Parent = AutoWeaponTextLabel
-AutoKatanaTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoKatanaTextLabel.BackgroundTransparency = 0.500
-AutoKatanaTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoKatanaTextLabel.BorderSizePixel = 0
-AutoKatanaTextLabel.Position = UDim2.new(0.00525296107, 0, 4.25, 0)
-AutoKatanaTextLabel.Size = UDim2.new(0, 226, 0, 20)
-AutoKatanaTextLabel.Font = Enum.Font.SourceSans
-AutoKatanaTextLabel.Text = "Katana"
-AutoKatanaTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoKatanaTextLabel.TextSize = 14.000
-
-UICorner_26.CornerRadius = UDim.new(0, 10)
-UICorner_26.Parent = AutoKatanaTextLabel
-
-AutoKatanaButton.Name = "AutoKatanaButton"
-AutoKatanaButton.Parent = AutoKatanaTextLabel
-AutoKatanaButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoKatanaButton.BackgroundTransparency = 0.500
-AutoKatanaButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoKatanaButton.BorderSizePixel = 0
-AutoKatanaButton.Position = UDim2.new(1.13274336, 0, -0.100000001, 0)
-AutoKatanaButton.Size = UDim2.new(0, 85, 0, 22)
-AutoKatanaButton.Font = Enum.Font.SourceSans
-AutoKatanaButton.Text = "Start"
-AutoKatanaButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoKatanaButton.TextSize = 14.000
-
-UICorner_27.CornerRadius = UDim.new(0, 10)
-UICorner_27.Parent = AutoKatanaButton
-
-AutoShovelTextLabel.Name = "AutoShovelTextLabel"
-AutoShovelTextLabel.Parent = AutoWeaponTextLabel
-AutoShovelTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoShovelTextLabel.BackgroundTransparency = 0.500
-AutoShovelTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoShovelTextLabel.BorderSizePixel = 0
-AutoShovelTextLabel.Position = UDim2.new(0.00525296107, 0, 5.5999999, 0)
-AutoShovelTextLabel.Size = UDim2.new(0, 226, 0, 20)
-AutoShovelTextLabel.Font = Enum.Font.SourceSans
-AutoShovelTextLabel.Text = "Shovel"
-AutoShovelTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoShovelTextLabel.TextSize = 14.000
-
-UICorner_28.CornerRadius = UDim.new(0, 10)
-UICorner_28.Parent = AutoShovelTextLabel
-
-AutoShovelButton.Name = "AutoShovelButton"
-AutoShovelButton.Parent = AutoShovelTextLabel
-AutoShovelButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoShovelButton.BackgroundTransparency = 0.500
-AutoShovelButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoShovelButton.BorderSizePixel = 0
-AutoShovelButton.Position = UDim2.new(1.13274336, 0, -0.100000001, 0)
-AutoShovelButton.Size = UDim2.new(0, 85, 0, 22)
-AutoShovelButton.Font = Enum.Font.SourceSans
-AutoShovelButton.Text = "Start"
-AutoShovelButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoShovelButton.TextSize = 14.000
-
-UICorner_29.CornerRadius = UDim.new(0, 10)
-UICorner_29.Parent = AutoShovelButton
-
-AutoRutypipeTextLabel.Name = "AutoRutypipeTextLabel"
-AutoRutypipeTextLabel.Parent = AutoWeaponTextLabel
-AutoRutypipeTextLabel.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoRutypipeTextLabel.BackgroundTransparency = 0.500
-AutoRutypipeTextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoRutypipeTextLabel.BorderSizePixel = 0
-AutoRutypipeTextLabel.Position = UDim2.new(0.00525296107, 0, 6.94999981, 0)
-AutoRutypipeTextLabel.Size = UDim2.new(0, 226, 0, 20)
-AutoRutypipeTextLabel.Font = Enum.Font.SourceSans
-AutoRutypipeTextLabel.Text = "Rusty Pipe"
-AutoRutypipeTextLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoRutypipeTextLabel.TextSize = 14.000
-
-UICorner_30.CornerRadius = UDim.new(0, 10)
-UICorner_30.Parent = AutoRutypipeTextLabel
-
-AutoRustypipeButton.Name = "AutoRustypipeButton"
-AutoRustypipeButton.Parent = AutoRutypipeTextLabel
-AutoRustypipeButton.BackgroundColor3 = Color3.fromRGB(85, 170, 255)
-AutoRustypipeButton.BackgroundTransparency = 0.500
-AutoRustypipeButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-AutoRustypipeButton.BorderSizePixel = 0
-AutoRustypipeButton.Position = UDim2.new(1.13274336, 0, -0.100000001, 0)
-AutoRustypipeButton.Size = UDim2.new(0, 85, 0, 22)
-AutoRustypipeButton.Font = Enum.Font.SourceSans
-AutoRustypipeButton.Text = "Start"
-AutoRustypipeButton.TextColor3 = Color3.fromRGB(0, 0, 0)
-AutoRustypipeButton.TextSize = 14.000
-
-UICorner_31.CornerRadius = UDim.new(0, 10)
-UICorner_31.Parent = AutoRustypipeButton
-
--- Scripts:
-
-local function MUSQ_fake_script() -- MainGuiFrame.OptionFramesScript 
-	local script = Instance.new('LocalScript', MainGuiFrame)
-
-	--[====================================================================]
-	-- GUI NAVIGATION SCRIPT
-	-- Place this LocalScript inside MainGuiFrame
-	--[====================================================================]
-	
-	local mainFrame = script.Parent
-	
-	-- ====================================================================
-	-- [MARKING: FRAME REFERENCES] 
-	-- Add any new frames here so the script knows they exist.
-	-- ====================================================================
-	local menuFrame = mainFrame:WaitForChild("MenuFrame")
-	local autoFrame = mainFrame:WaitForChild("AutoFrame")
-	-- [MARKING: NEW FRAME] -> local yourNewFrame = mainFrame:WaitForChild("YourNewFrame")
-	
-	-- ====================================================================
-	-- [MARKING: BUTTON REFERENCES] 
-	-- Reference your buttons inside Optionframe.
-	-- ====================================================================
-	local optionFrame = mainFrame:WaitForChild("OptionFrame")
-	local menuButton = optionFrame:WaitForChild("MenuFrameButton")
-	local autoButton = optionFrame:WaitForChild("AutoFrameButton")
-	-- [MARKING: NEW BUTTON] -> local yourNewButton = optionFrame:WaitForChild("YourNewButton")
-	
-	-- ====================================================================
-	-- [MARKING: HIDE FUNCTION] 
-	-- This function turns off all frames before opening a selected one.
-	-- ====================================================================
-	local function hideAllFrames()
-		menuFrame.Visible = false
-		autoFrame.Visible = false
-	
-		-- [MARKING: ADD NEW FRAME HERE]
-		-- Example: yourNewFrame.Visible = false
-	end
-	
-	-- ====================================================================
-	-- [MARKING: BUTTON EVENTS] 
-	-- Code that runs when a button is clicked.
-	-- ====================================================================
-	
-	menuButton.MouseButton1Click:Connect(function()
-		hideAllFrames()
-		menuFrame.Visible = true
-	end)
-	
-	autoButton.MouseButton1Click:Connect(function()
-		hideAllFrames()
-		autoFrame.Visible = true
-	end)
-	
-	-- ====================================================================
-	-- [MARKING: TEMPLATE FOR NEW BUTTONS]
-	-- Copy and paste this block below if you add a new button in the future:
-	-- ====================================================================
-	--[[
-	local newButton = optionFrame:WaitForChild("NameOfYourNewButton")
-	local newFrame = mainFrame:WaitForChild("NameOfYourNewFrame")
-	
-	newButton.MouseButton1Click:Connect(function()
-		hideAllFrames()
-		newFrame.Visible = true
-	end)
-	]]
+--========================================================--
+--   T21 SYSTEM (FLOATING NAME) - OPEN TWO-SIDE + WEAPON GUI
+--   Smooth chase    No teleport    Noclip    Auto repeat
+--========================================================--
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+
+local player = Players.LocalPlayer
+
+local SCRIPT_PREFIX = "T21"
+
+--========================================================--
+-- AUTO-EQUIP WEAPON STATE
+--========================================================--
+local WEAPON_OPTIONS = {
+    "Fist",
+    "Katana",
+    "Knife",
+    "RustyPipe",
+    "ShortSword",
+    "Shovel",
+    "BrokenBottle",
+    "Baseball Bat",
+    "Axe",
+}
+
+local ITEM_NAME = "name"
+local EQUIP_DELAY = 0.2
+local ENABLED = false
+
+local genv = (getgenv and getgenv()) or _G
+genv.AutoEquipItemName = ITEM_NAME
+genv.AutoEquipEnabled = ENABLED
+
+local equipBusy = false
+local charConn = nil
+local backpackConn = nil
+
+local function getTargetItemName()
+    local configured = genv.AutoEquipItemName
+    if type(configured) == "string" and configured ~= "" then
+        return configured
+    end
+    return ITEM_NAME
 end
-coroutine.wrap(MUSQ_fake_script)()
-local function KOXTD_fake_script() -- AutoM1Button.AutoM1Script 
-	local script = Instance.new('LocalScript', AutoM1Button)
 
-	--[====================================================================]
-	-- M1 AUTO-ATTACKER TOGGLE SCRIPT
-	-- Place this LocalScript directly inside AutoM1Button
-	--[====================================================================]
-	
-	local button = script.Parent
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	local CombatRemote = ReplicatedStorage:WaitForChild("CombatRemote")
-	
-	local isRunning = false
-	local attackThread = nil
-	
-	-- Set initial default state when the GUI loads
-	button.Text = "Start"
-	button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-	
-	--[MARKING: TOGGLE BUTTON CLICK EVENT]
-	button.MouseButton1Click:Connect(function()
-		isRunning = not isRunning -- Toggle the state
-	
-		if isRunning then
-			-- ==========================================================
-			-- [MARKING: START STATE]
-			-- ==========================================================
-			button.Text = "Stop"
-			button.BackgroundColor3 = Color3.fromRGB(200, 0, 0) -- Red
-			print("[Auto-M1]: Status -> STARTED")
-	
-			-- Continuously run the script in the background
-			attackThread = task.spawn(function()
-				while isRunning do
-					CombatRemote:FireServer("M1")
-					print("[Auto-M1]: M1 started")
-					task.wait(0.01) -- Adjust speed here if needed
-				end
-			end)
-		else
-			-- ==========================================================
-			-- [MARKING: STOP STATE]
-			-- ==========================================================
-			button.Text = "Start"
-			button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-			print("[Auto-Attacker]: Status -> STOPPED")
-	
-			-- Kill the running script loop
-			isRunning = false
-			attackThread = nil
-		end
-	end)
+local function isAutoEquipEnabled()
+    if genv.AutoEquipEnabled ~= nil then
+        return not not genv.AutoEquipEnabled
+    end
+    return ENABLED
 end
-coroutine.wrap(KOXTD_fake_script)()
-local function ETDOMHW_fake_script() -- AutoBlockButton.AutoBlockScript 
-	local script = Instance.new('LocalScript', AutoBlockButton)
 
-	--[====================================================================]
-	-- M1 AUTO-ATTACKER TOGGLE SCRIPT
-	-- Place this LocalScript directly inside AutoM1Button
-	--[====================================================================]
-	
-	local button = script.Parent
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	local CombatRemote = ReplicatedStorage:WaitForChild("CombatRemote")
-	
-	local isRunning = false
-	local attackThread = nil
-	
-	-- Set initial default state when the GUI loads
-	button.Text = "Start"
-	button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-	
-	--[MARKING: TOGGLE BUTTON CLICK EVENT]
-	button.MouseButton1Click:Connect(function()
-		isRunning = not isRunning -- Toggle the state
-	
-		if isRunning then
-			-- ==========================================================
-			-- [MARKING: START STATE]
-			-- ==========================================================
-			button.Text = "Stop"
-			button.BackgroundColor3 = Color3.fromRGB(200, 0, 0) -- Red
-			print("[Auto-Block]: Status -> STARTED")
-	
-			-- Continuously run the script in the background
-			attackThread = task.spawn(function()
-				while isRunning do
-					CombatRemote:FireServer("Block")
-					print("[Auto-Block]: Block started")
-					task.wait(0.01) -- Adjust speed here if needed
-				end
-			end)
-		else
-			-- ==========================================================
-			-- [MARKING: STOP STATE]
-			-- ==========================================================
-			button.Text = "Start"
-			button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-			print("[Auto-Attacker]: Status -> STOPPED")
-	
-			-- Kill the running script loop
-			isRunning = false
-			attackThread = nil
-		end
-	end)
+local function unequipCurrentWeapon(char)
+    if not char then return end
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        pcall(function()
+            humanoid:UnequipTools()
+        end)
+    end
+    local backpack = player:FindFirstChild("Backpack")
+    if backpack then
+        for _, child in ipairs(char:GetChildren()) do
+            if child:IsA("Tool") then
+                pcall(function()
+                    child.Parent = backpack
+                end)
+            end
+        end
+    end
 end
-coroutine.wrap(ETDOMHW_fake_script)()
-local function BNBJ_fake_script() -- AutoResetButton.AutoResetScript 
-	local script = Instance.new('LocalScript', AutoResetButton)
 
-	-- LocalScript placed inside your Button (e.g., ResetButton)
-	local Players = game:GetService("Players")
-	local player = Players.LocalPlayer
-	local button = script.Parent
-	
-	-- Function that triggers the reset once when called
-	local function triggerReset()
-		local character = player.Character
-		if character then
-			local humanoid = character:FindFirstChildOfClass("Humanoid")
-			if humanoid and humanoid.Health > 0 then
-				humanoid.Health = 0 -- Triggers reset/respawn
-				print("[Reset]: Character reset triggered by button click!")
-			end
-		end
-	end
-	
-	-- Connect the function to run only when the button is clicked
-	button.MouseButton1Click:Connect(triggerReset)
+local function ownsItem(itemName)
+    local inv = player:FindFirstChild("Inventory")
+    local itemVal = inv and inv:FindFirstChild(itemName)
+    return itemVal and itemVal:IsA("ValueBase") and itemVal.Value > 0
 end
-coroutine.wrap(BNBJ_fake_script)()
-local function CDQQ_fake_script() -- AutoVoidButton.AutoVoidScript 
-	local script = Instance.new('LocalScript', AutoVoidButton)
 
-	--[====================================================================]
-	-- DYNAMIC AUTO-VOID SCRIPT (SAFE / DEBUG VERSION)
-	-- Place this LocalScript inside AutoVoidButton
-	--====================================================================]
-	
-	local Players = game:GetService("Players")
-	local player = Players.LocalPlayer
-	local button = script.Parent
-	
-	print("[AutoVoid]: Script successfully loaded!")
-	
-	-- Reference the boxes safely
-	local countBox = button:FindFirstChild("VoidDropCount")
-	local speedBox = button:FindFirstChild("VoidDropsSpeed")
-	local delayBox = button:FindFirstChild("VoidDropDelay")
-	
-	local DEFAULT_COUNT = 10
-	local DEFAULT_SPEED = 3000
-	local DEFAULT_DELAY = 0.5
-	
-	local isRunning = false
-	
-	local COLOR_START = Color3.fromRGB(0, 200, 0)    -- Green
-	local COLOR_RUNNING = Color3.fromRGB(230, 180, 0) -- Yellow
-	
-	button.Text = "Start"
-	button.BackgroundColor3 = COLOR_START
-	
-	local function getSettings()
-		local count = DEFAULT_COUNT
-		local speed = DEFAULT_SPEED
-		local dropDelay = DEFAULT_DELAY
-	
-		if countBox and countBox:IsA("TextBox") then
-			count = tonumber(countBox.Text) or DEFAULT_COUNT
-		end
-		if speedBox and speedBox:IsA("TextBox") then
-			speed = tonumber(speedBox.Text) or DEFAULT_SPEED
-		end
-		if delayBox and delayBox:IsA("TextBox") then
-			dropDelay = tonumber(delayBox.Text) or DEFAULT_DELAY
-		end
-	
-		return count, speed, dropDelay
-	end
-	
-	-- Initialize text if empty
-	if countBox and countBox:IsA("TextBox") and countBox.Text == "" then countBox.Text = tostring(DEFAULT_COUNT) end
-	if speedBox and speedBox:IsA("TextBox") and speedBox.Text == "" then speedBox.Text = tostring(DEFAULT_SPEED) end
-	if delayBox and delayBox:IsA("TextBox") and delayBox.Text == "" then delayBox.Text = tostring(DEFAULT_DELAY) end
-	
-	local function smoothMoveToVoid(speed)
-		local character = player.Character or player.CharacterAdded:Wait()
-		local humanoid = character:WaitForChild("Humanoid", 5)
-		local rootPart = character:WaitForChild("HumanoidRootPart", 5)
-	
-		if character and humanoid and rootPart and humanoid.Health > 0 then
-			print("[AutoVoid]: Moving down with speed " .. speed .. "...")
-	
-			for _, part in ipairs(character:GetDescendants()) do
-				if part:IsA("BasePart") then
-					part.CanCollide = false
-				end
-			end
-	
-			local targetY = -500
-			while rootPart.Position.Y > targetY and humanoid.Health > 0 do
-				for _, part in ipairs(character:GetDescendants()) do
-					if part:IsA("BasePart") then
-						part.CanCollide = false
-					end
-				end
-				rootPart.AssemblyLinearVelocity = Vector3.new(0, -speed, 0)
-				task.wait(0)
-			end
-	
-			rootPart.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
-			print("[AutoVoid]: Reached target depth!")
-		end
-	end
-	
-	-- Button Click Event
-	button.MouseButton1Click:Connect(function()
-		print("[AutoVoid]: Click detected!")
-	
-		if isRunning then 
-			print("[AutoVoid]: Sequence already running!")
-			return 
-		end
-	
-		isRunning = true
-		button.Text = "Running"
-		button.BackgroundColor3 = COLOR_RUNNING
-	
-		local totalCycles, currentSpeed, currentDelay = getSettings()
-		print(string.format("[AutoVoid]: Settings -> Count: %d | Speed: %d | Delay: %.2fs", totalCycles, currentSpeed, currentDelay))
-	
-		task.spawn(function()
-			local success, err = pcall(function()
-				-- Single Reset Before Sequence
-				print("[AutoVoid]: Resetting character once...")
-				local character = player.Character
-				if character then
-					local humanoid = character:FindFirstChildOfClass("Humanoid")
-					if humanoid then
-						humanoid.Health = 0
-					end
-				end
-	
-				print("[AutoVoid]: Waiting for character to respawn...")
-				player.CharacterAdded:Wait()
-				task.wait(0)
-	
-				-- Run Sequence
-				for i = 1, totalCycles do
-					print("[AutoVoid]: Drop #" .. i .. " of " .. totalCycles)
-					smoothMoveToVoid(currentSpeed)
-	
-					if i < totalCycles then
-						totalCycles, currentSpeed, currentDelay = getSettings()
-						print("[AutoVoid]: Waiting " .. currentDelay .. "s...")
-						task.wait(currentDelay)
-					end
-				end
-			end)
-	
-			if not success then
-				warn("[AutoVoid Error]: " .. tostring(err))
-			end
-	
-			print("[AutoVoid]: Sequence finished.")
-			button.Text = "Start"
-			button.BackgroundColor3 = COLOR_START
-			isRunning = false
-		end)
-	end)
+local function isHolding(char, itemName)
+    if not char then return false end
+    local targetLower = string.lower(itemName)
+    if char:FindFirstChild(itemName) then return true end
+    for _, child in ipairs(char:GetChildren()) do
+        if child:IsA("Tool") and string.lower(child.Name) == targetLower then
+            return true
+        end
+    end
+    return false
 end
-coroutine.wrap(CDQQ_fake_script)()
-local function IRWE_fake_script() -- AutoAxeButton.AutoAxeScript 
-	local script = Instance.new('LocalScript', AutoAxeButton)
 
-	--[====================================================================]
-	-- AUTO-EQUIP TOGGLE SCRIPT
-	-- Place this LocalScript directly inside your ToggleButton
-	--[====================================================================]
-	
-	local button = script.Parent
-	local Players = game:GetService("Players")
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	local LocalPlayer = Players.LocalPlayer
-	
-	-- Change this to the exact name of the item you want to auto-equip
-	local WEAPON_NAME = "Axe"
-	
-	local isRunning = false
-	local equipThread = nil
-	local respawnConnection = nil
-	
-	-- Set initial default state when the GUI loads
-	button.Text = "Start Auto-Equip"
-	button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-	
-	local function findEquipRemote()
-		for _, obj in ipairs(ReplicatedStorage:GetDescendants()) do
-			if obj:IsA("RemoteEvent") or obj:IsA("RemoteFunction") then
-				local lowerName = string.lower(obj.Name)
-				if lowerName:find("equip") or lowerName:find("inventory") or lowerName:find("use") then
-					return obj
-				end
-			end
-		end
-		return nil
-	end
-	
-	local function autoEquip()
-		local inventory = LocalPlayer:WaitForChild("Inventory", 5)
-		if not inventory then return end
-	
-		local itemVal = inventory:FindFirstChild(WEAPON_NAME)
-		if itemVal then
-			local equipRemote = findEquipRemote()
-	
-			if equipRemote then
-				if equipRemote:IsA("RemoteEvent") then
-					equipRemote:FireServer(WEAPON_NAME)
-				elseif equipRemote:IsA("RemoteFunction") then
-					equipRemote:InvokeServer(WEAPON_NAME)
-				end
-				print("[Auto-Equip] Successfully triggered equip for: " .. WEAPON_NAME)
-			else
-				warn("[Auto-Equip] Could not automatically find the Equip RemoteEvent.")
-			end
-		end
-	end
-	
-	--[MARKING: TOGGLE BUTTON CLICK EVENT]
-	button.MouseButton1Click:Connect(function()
-		isRunning = not isRunning -- Toggle the state
-	
-		if isRunning then
-			-- ==========================================================
-			-- [MARKING: START STATE]
-			-- ==========================================================
-			button.Text = "Stop Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(200, 0, 0) -- Red
-			print("[Auto-Equip]: Status -> STARTED")
-	
-			-- Run immediately when turned on
-			autoEquip()
-	
-			-- Automatically run every time your character respawns while active
-			respawnConnection = LocalPlayer.CharacterAdded:Connect(function(char)
-				char:WaitForChild("HumanoidRootPart", 5)
-				task.wait() 
-				if isRunning then
-					autoEquip()
-				end
-			end)
-		else
-			-- ==========================================================
-			-- [MARKING: STOP STATE]
-			-- ==========================================================
-			button.Text = "Start Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-			print("[Auto-Equip]: Status -> STOPPED")
-	
-			-- Disconnect respawn event so it stops triggering when toggled off
-			if respawnConnection then
-				respawnConnection:Disconnect()
-				respawnConnection = nil
-			end
-		end
-	end)
+local function findBackpackTool(itemName)
+    local backpack = player:FindFirstChild("Backpack")
+    if not backpack then return nil end
+    local targetLower = string.lower(itemName)
+    for _, child in ipairs(backpack:GetChildren()) do
+        if child:IsA("Tool") and string.lower(child.Name) == targetLower then
+            return child
+        end
+    end
+    return nil
 end
-coroutine.wrap(IRWE_fake_script)()
-local function OLRBJ_fake_script() -- AutoShortSwordButton.AutoShortSwordScript 
-	local script = Instance.new('LocalScript', AutoShortSwordButton)
 
-	--[====================================================================]
-	-- AUTO-EQUIP TOGGLE SCRIPT
-	-- Place this LocalScript directly inside your ToggleButton
-	--[====================================================================]
-	
-	local button = script.Parent
-	local Players = game:GetService("Players")
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	local LocalPlayer = Players.LocalPlayer
-	
-	-- Change this to the exact name of the item you want to auto-equip
-	local WEAPON_NAME = "ShortSword"
-	
-	local isRunning = false
-	local equipThread = nil
-	local respawnConnection = nil
-	
-	-- Set initial default state when the GUI loa																														ds
-	button.Text = "Start Auto-Equip"
-	button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-	
-	local function findEquipRemote()
-		for _, obj in ipairs(ReplicatedStorage:GetDescendants()) do
-			if obj:IsA("RemoteEvent") or obj:IsA("RemoteFunction") then
-				local lowerName = string.lower(obj.Name)
-				if lowerName:find("equip") or lowerName:find("inventory") or lowerName:find("use") then
-					return obj
-				end
-			end
-		end
-		return nil
-	end
-	
-	local function autoEquip()
-		local inventory = LocalPlayer:WaitForChild("Inventory", 5)
-		if not inventory then return end
-	
-		local itemVal = inventory:FindFirstChild(WEAPON_NAME)
-		if itemVal then
-			local equipRemote = findEquipRemote()
-	
-			if equipRemote then
-				if equipRemote:IsA("RemoteEvent") then
-					equipRemote:FireServer(WEAPON_NAME)
-				elseif equipRemote:IsA("RemoteFunction") then
-					equipRemote:InvokeServer(WEAPON_NAME)
-				end
-				print("[Auto-Equip] Successfully triggered equip for: " .. WEAPON_NAME)
-			else
-				warn("[Auto-Equip] Could not automatically find the Equip RemoteEvent.")
-			end
-		end
-	end
-	
-	--[MARKING: TOGGLE BUTTON CLICK EVENT]
-	button.MouseButton1Click:Connect(function()
-		isRunning = not isRunning -- Toggle the state
-	
-		if isRunning then
-			-- ==========================================================
-			-- [MARKING: START STATE]
-			-- ==========================================================
-			button.Text = "Stop Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(200, 0, 0) -- Red
-			print("[Auto-Equip]: Status -> STARTED")
-	
-			-- Run immediately when turned on
-			autoEquip()
-	
-			-- Automatically run every time your character respawns while active
-			respawnConnection = LocalPlayer.CharacterAdded:Connect(function(char)
-				char:WaitForChild("HumanoidRootPart", 5)
-				task.wait() 
-				if isRunning then
-					autoEquip()
-				end
-			end)
-		else
-			-- ==========================================================
-			-- [MARKING: STOP STATE]
-			-- ==========================================================
-			button.Text = "Start Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-			print("[Auto-Equip]: Status -> STOPPED")
-	
-			-- Disconnect respawn event so it stops triggering when toggled off
-			if respawnConnection then
-				respawnConnection:Disconnect()
-				respawnConnection = nil
-			end
-		end
-	end)
-end
-coroutine.wrap(OLRBJ_fake_script)()
-local function VSEUNQ_fake_script() -- AutoKatanaButton.AutoKatanaScript 
-	local script = Instance.new('LocalScript', AutoKatanaButton)
+local function tryClickInventoryUI(itemName)
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    if not playerGui then return false end
 
-	--[====================================================================]
-	-- AUTO-EQUIP TOGGLE SCRIPT
-	-- Place this LocalScript directly inside your ToggleButton
-	--[====================================================================]
-	
-	local button = script.Parent
-	local Players = game:GetService("Players")
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	local LocalPlayer = Players.LocalPlayer
-	
-	-- Change this to the exact name of the item you want to auto-equip
-	local WEAPON_NAME = "Katana"
-	
-	local isRunning = false
-	local equipThread = nil
-	local respawnConnection = nil
-	
-	-- Set initial default state when the GUI loa																														ds
-	button.Text = "Start Auto-Equip"
-	button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-	
-	local function findEquipRemote()
-		for _, obj in ipairs(ReplicatedStorage:GetDescendants()) do
-			if obj:IsA("RemoteEvent") or obj:IsA("RemoteFunction") then
-				local lowerName = string.lower(obj.Name)
-				if lowerName:find("equip") or lowerName:find("inventory") or lowerName:find("use") then
-					return obj
-				end
-			end
-		end
-		return nil
-	end
-	
-	local function autoEquip()
-		local inventory = LocalPlayer:WaitForChild("Inventory", 5)
-		if not inventory then return end
-	
-		local itemVal = inventory:FindFirstChild(WEAPON_NAME)
-		if itemVal then
-			local equipRemote = findEquipRemote()
-	
-			if equipRemote then
-				if equipRemote:IsA("RemoteEvent") then
-					equipRemote:FireServer(WEAPON_NAME)
-				elseif equipRemote:IsA("RemoteFunction") then
-					equipRemote:InvokeServer(WEAPON_NAME)
-				end
-				print("[Auto-Equip] Successfully triggered equip for: " .. WEAPON_NAME)
-			else
-				warn("[Auto-Equip] Could not automatically find the Equip RemoteEvent.")
-			end
-		end
-	end
-	
-	--[MARKING: TOGGLE BUTTON CLICK EVENT]
-	button.MouseButton1Click:Connect(function()
-		isRunning = not isRunning -- Toggle the state
-	
-		if isRunning then
-			-- ==========================================================
-			-- [MARKING: START STATE]
-			-- ==========================================================
-			button.Text = "Stop Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(200, 0, 0) -- Red
-			print("[Auto-Equip]: Status -> STARTED")
-	
-			-- Run immediately when turned on
-			autoEquip()
-	
-			-- Automatically run every time your character respawns while active
-			respawnConnection = LocalPlayer.CharacterAdded:Connect(function(char)
-				char:WaitForChild("HumanoidRootPart", 5)
-				task.wait() 
-				if isRunning then
-					autoEquip()
-				end
-			end)
-		else
-			-- ==========================================================
-			-- [MARKING: STOP STATE]
-			-- ==========================================================
-			button.Text = "Start Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-			print("[Auto-Equip]: Status -> STOPPED")
-	
-			-- Disconnect respawn event so it stops triggering when toggled off
-			if respawnConnection then
-				respawnConnection:Disconnect()
-				respawnConnection = nil
-			end
-		end
-	end)
-end
-coroutine.wrap(VSEUNQ_fake_script)()
-local function EMJH_fake_script() -- AutoShovelButton.AutoShovelScript 
-	local script = Instance.new('LocalScript', AutoShovelButton)
+    local targetLower = string.lower(itemName)
 
-	--[====================================================================]
-	-- AUTO-EQUIP TOGGLE SCRIPT
-	-- Place this LocalScript directly inside your ToggleButton
-	--[====================================================================]
-	
-	local button = script.Parent
-	local Players = game:GetService("Players")
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	local LocalPlayer = Players.LocalPlayer
-	
-	-- Change this to the exact name of the item you want to auto-equip
-	local WEAPON_NAME = "Shovel"
-	
-	local isRunning = false
-	local equipThread = nil
-	local respawnConnection = nil
-	
-	-- Set initial default state when the GUI loads
-	button.Text = "Start Auto-Equip"
-	button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-	
-	local function findEquipRemote()
-		for _, obj in ipairs(ReplicatedStorage:GetDescendants()) do
-			if obj:IsA("RemoteEvent") or obj:IsA("RemoteFunction") then
-				local lowerName = string.lower(obj.Name)
-				if lowerName:find("equip") or lowerName:find("inventory") or lowerName:find("use") then
-					return obj
-				end
-			end
-		end
-		return nil
-	end
-	
-	local function autoEquip()
-		local inventory = LocalPlayer:WaitForChild("Inventory", 5)
-		if not inventory then return end
-	
-		local itemVal = inventory:FindFirstChild(WEAPON_NAME)
-		if itemVal then
-			local equipRemote = findEquipRemote()
-	
-			if equipRemote then
-				if equipRemote:IsA("RemoteEvent") then
-					equipRemote:FireServer(WEAPON_NAME)
-				elseif equipRemote:IsA("RemoteFunction") then
-					equipRemote:InvokeServer(WEAPON_NAME)
-				end
-				print("[Auto-Equip] Successfully triggered equip for: " .. WEAPON_NAME)
-			else
-				warn("[Auto-Equip] Could not automatically find the Equip RemoteEvent.")
-			end
-		end
-	end
-	
-	--[MARKING: TOGGLE BUTTON CLICK EVENT]
-	button.MouseButton1Click:Connect(function()
-		isRunning = not isRunning -- Toggle the state
-	
-		if isRunning then
-			-- ==========================================================
-			-- [MARKING: START STATE]
-			-- ==========================================================
-			button.Text = "Stop Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(200, 0, 0) -- Red
-			print("[Auto-Equip]: Status -> STARTED")
-	
-			-- Run immediately when turned on
-			autoEquip()
-	
-			-- Automatically run every time your character respawns while active
-			respawnConnection = LocalPlayer.CharacterAdded:Connect(function(char)
-				char:WaitForChild("HumanoidRootPart", 5)
-				task.wait() 
-				if isRunning then
-					autoEquip()
-				end
-			end)
-		else
-			-- ==========================================================
-			-- [MARKING: STOP STATE]
-			-- ==========================================================
-			button.Text = "Start Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-			print("[Auto-Equip]: Status -> STOPPED")
-	
-			-- Disconnect respawn event so it stops triggering when toggled off
-			if respawnConnection then
-				respawnConnection:Disconnect()
-				respawnConnection = nil
-			end
-		end
-	end)
-end
-coroutine.wrap(EMJH_fake_script)()
-local function UWDIU_fake_script() -- AutoRustypipeButton.AutoRustypipeScript 
-	local script = Instance.new('LocalScript', AutoRustypipeButton)
+    for _, guiObj in ipairs(playerGui:GetDescendants()) do
+        if guiObj:IsA("TextButton") or guiObj:IsA("ImageButton") then
+            local matchesName = string.find(string.lower(guiObj.Name), targetLower, 1, true) ~= nil
+            local matchesText = false
 
-	--[====================================================================]
-	-- AUTO-EQUIP TOGGLE SCRIPT
-	-- Place this LocalScript directly inside your ToggleButton
-	--[====================================================================]
-	
-	local button = script.Parent
-	local Players = game:GetService("Players")
-	local ReplicatedStorage = game:GetService("ReplicatedStorage")
-	local LocalPlayer = Players.LocalPlayer
-	
-	-- Change this to the exact name of the item you want to auto-equip
-	local WEAPON_NAME = "RustyPipe"
-	
-	local isRunning = false
-	local equipThread = nil
-	local respawnConnection = nil
-	
-	-- Set initial default state when the GUI loads
-	button.Text = "Start Auto-Equip"
-	button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-	
-	local function findEquipRemote()
-		for _, obj in ipairs(ReplicatedStorage:GetDescendants()) do
-			if obj:IsA("RemoteEvent") or obj:IsA("RemoteFunction") then
-				local lowerName = string.lower(obj.Name)
-				if lowerName:find("equip") or lowerName:find("inventory") or lowerName:find("use") then
-					return obj
-				end
-			end
-		end
-		return nil
-	end
-	
-	local function autoEquip()
-		local inventory = LocalPlayer:WaitForChild("Inventory", 5)
-		if not inventory then return end
-	
-		local itemVal = inventory:FindFirstChild(WEAPON_NAME)
-		if itemVal then
-			local equipRemote = findEquipRemote()
-	
-			if equipRemote then
-				if equipRemote:IsA("RemoteEvent") then
-					equipRemote:FireServer(WEAPON_NAME)
-				elseif equipRemote:IsA("RemoteFunction") then
-					equipRemote:InvokeServer(WEAPON_NAME)
-				end
-				print("[Auto-Equip] Successfully triggered equip for: " .. WEAPON_NAME)
-			else
-				warn("[Auto-Equip] Could not automatically find the Equip RemoteEvent.")
-			end
-		end
-	end
-	
-	--[MARKING: TOGGLE BUTTON CLICK EVENT]
-	button.MouseButton1Click:Connect(function()
-		isRunning = not isRunning -- Toggle the state
-	
-		if isRunning then
-			-- ==========================================================
-			-- [MARKING: START STATE]
-			-- ==========================================================
-			button.Text = "Stop Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(200, 0, 0) -- Red
-			print("[Auto-Equip]: Status -> STARTED")
-	
-			-- Run immediately when turned on
-			autoEquip()
-	
-			-- Automatically run every time your character respawns while active
-			respawnConnection = LocalPlayer.CharacterAdded:Connect(function(char)
-				char:WaitForChild("HumanoidRootPart", 5)
-				task.wait() 
-				if isRunning then
-					autoEquip()
-				end
-			end)
-		else
-			-- ==========================================================
-			-- [MARKING: STOP STATE]
-			-- ==========================================================
-			button.Text = "Start Auto-Equip"
-			button.BackgroundColor3 = Color3.fromRGB(0, 200, 0) -- Green
-			print("[Auto-Equip]: Status -> STOPPED")
-	
-			-- Disconnect respawn event so it stops triggering when toggled off
-			if respawnConnection then
-				respawnConnection:Disconnect()
-				respawnConnection = nil
-			end
-		end
-	end)
-end
-coroutine.wrap(UWDIU_fake_script)()
-local function JUQV_fake_script() -- MainGuiFrame.MainGuiFrameDraggableScript 
-	local script = Instance.new('LocalScript', MainGuiFrame)
+            for _, child in ipairs(guiObj:GetDescendants()) do
+                if child:IsA("TextLabel") and string.find(string.lower(child.Text), targetLower, 1, true) ~= nil then
+                    matchesText = true
+                    break
+                end
+            end
 
-	-- Place this LocalScript inside your Main Frame
-	
-	local UserInputService = game:GetService("UserInputService")
-	local TextChatService = game:GetService("TextChatService")
-	local Players = game:GetService("Players")
-	
-	local LocalPlayer = Players.LocalPlayer
-	local gui = script.Parent
-	
-	-- Find parent ScreenGui and prevent it from disappearing on character reset
-	local screenGui = gui:FindFirstAncestorWhichIsA("ScreenGui")
-	if screenGui then
-		screenGui.ResetOnSpawn = false
-	end
-	
-	----------------------------------------------------------------------
-	-- 1. CHAT COMMAND TOGGLE LOGIC ("Ceo")
-	----------------------------------------------------------------------
-	local function toggleGui()
-		gui.Visible = not gui.Visible
-		print("[GUI]: Visibility toggled to " .. tostring(gui.Visible))
-	end
-	
-	local function onMessageSent(messageText)
-		-- Strip whitespace and convert to lowercase for error-free comparison
-		local cleanText = string.lower(string.match(messageText, "^%s*(.-)%s*$") or "")
-		if cleanText == "ceo" then
-			toggleGui()
-		end
-	end
-	
-	-- Hook into Modern TextChatService (Roblox Default)
-	pcall(function()
-		TextChatService.OnIncomingMessage = function(message: TextChatMessage)
-			if message.TextSource and message.TextSource.UserId == LocalPlayer.UserId then
-				onMessageSent(message.Text)
-			end
-		end
-	end)
-	
-	-- Hook into Legacy Chat System (Fallback for older games)
-	LocalPlayer.Chatted:Connect(function(message)
-		onMessageSent(message)
-	end)
-	
-	----------------------------------------------------------------------
-	-- 2. DRAGGABLE GUI LOGIC
-	----------------------------------------------------------------------
-	gui.Active = true -- Allows capturing drag events
-	
-	local dragging = false
-	local dragInput, mousePos, framePos
-	
-	gui.InputBegan:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			dragging = true
-			mousePos = input.Position
-			framePos = gui.Position
-	
-			input.Changed:Connect(function()
-				if input.UserInputState == Enum.UserInputState.End then
-					dragging = false
-				end
-			end)
-		end
-	end)
-	
-	gui.InputChanged:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-			dragInput = input
-		end
-	end)
-	
-	UserInputService.InputChanged:Connect(function(input)
-		if input == dragInput and dragging then
-			local delta = input.Position - mousePos
-			gui.Position = UDim2.new(
-				framePos.X.Scale, 
-				framePos.X.Offset + delta.X, 
-				framePos.Y.Scale, 
-				framePos.Y.Offset + delta.Y
-			)
-		end
-	end)
+            if matchesName or matchesText then
+                if firesignal then
+                    pcall(function()
+                        firesignal(guiObj.MouseButton1Click)
+                        firesignal(guiObj.Activated)
+                    end)
+                    return true
+                end
+            end
+        end
+    end
+    return false
 end
-coroutine.wrap(JUQV_fake_script)()
+
+local function tryEquipRemotes(itemName)
+    for _, obj in ipairs(ReplicatedStorage:GetDescendants()) do
+        if obj:IsA("RemoteEvent") then
+            local lower = string.lower(obj.Name)
+            if string.find(lower, "equip") or string.find(lower, "inventory") or string.find(lower, "item") or string.find(lower, "weapon") then
+                pcall(function()
+                    obj:FireServer(itemName)
+                    obj:FireServer("Equip", itemName)
+                end)
+            end
+        elseif obj:IsA("RemoteFunction") then
+            local lower = string.lower(obj.Name)
+            if string.find(lower, "equip") or string.find(lower, "inventory") or string.find(lower, "item") or string.find(lower, "weapon") then
+                task.spawn(function()
+                    pcall(function()
+                        obj:InvokeServer(itemName)
+                        obj:InvokeServer("Equip", itemName)
+                    end)
+                end)
+            end
+        end
+    end
+end
+
+local function equipNow(char)
+    local itemName = getTargetItemName()
+    if not isAutoEquipEnabled() or equipBusy or not itemName or itemName == "" or itemName == "name" then return end
+    if not char or not char.Parent then return end
+
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    if not humanoid or humanoid.Health <= 0 then return end
+    if isHolding(char, itemName) then return end
+
+    equipBusy = true
+    local bpTool = findBackpackTool(itemName)
+    if bpTool then
+        pcall(function()
+            humanoid:EquipTool(bpTool)
+        end)
+    elseif not tryClickInventoryUI(itemName) then
+        tryEquipRemotes(itemName)
+    end
+    task.wait(EQUIP_DELAY)
+    equipBusy = false
+end
+
+local function selectWeaponOption(optionName)
+    if optionName == "Fist" then
+        ITEM_NAME = "name"
+        ENABLED = false
+        genv.AutoEquipItemName = "name"
+        genv.AutoEquipEnabled = false
+        unequipCurrentWeapon(player.Character)
+        return
+    end
+
+    ITEM_NAME = optionName
+    ENABLED = true
+    genv.AutoEquipItemName = optionName
+    genv.AutoEquipEnabled = true
+    task.spawn(function()
+        equipNow(player.Character)
+    end)
+end
+
+local function bindAutoEquipCharacter(char)
+    if charConn then charConn:Disconnect() charConn = nil end
+    if backpackConn then backpackConn:Disconnect() backpackConn = nil end
+    if not char then return end
+
+    char:WaitForChild("Humanoid", 8)
+    task.wait(EQUIP_DELAY)
+    equipNow(char)
+
+    charConn = char.ChildRemoved:Connect(function(child)
+        if child:IsA("Tool") then
+            task.wait(EQUIP_DELAY)
+            equipNow(char)
+        end
+    end)
+
+    local backpack = player:WaitForChild("Backpack", 8)
+    if backpack then
+        backpackConn = backpack.ChildAdded:Connect(function(child)
+            if child:IsA("Tool") then
+                task.wait(EQUIP_DELAY)
+                equipNow(char)
+            end
+        end)
+    end
+end
+
+if player.Character then
+    task.spawn(bindAutoEquipCharacter, player.Character)
+end
+
+player.CharacterAdded:Connect(function(char)
+    task.spawn(bindAutoEquipCharacter, char)
+end)
+
+--========================================================--
+-- RUNTIME STATE
+--========================================================--
+local scriptActive = true
+local panicMode = false
+
+local mode = "idle"
+local attackTarget = nil
+local destroyTarget = nil
+local spectateTarget = nil
+
+local followConnection = nil
+local spectateConnection = nil
+local lastSpectateSubject = nil
+local lastTick = tick()
+local lastCommand = nil
+local lastKnownTargetPos = nil
+local rainbowHue = 0
+local loopToken = 0
+
+-- Spawn tracking
+local SPAWN_UPDATE_INTERVAL = 0
+local spawnFollowActive = false
+local spawnFollowTarget = nil
+local spawnPointCFrame = nil
+local spawnTrackerToken = 0
+
+-- Movement & combat
+local NAME_PLATE_OFFSET = Vector3.new(0, 2, 0)
+local FLOAT_HEIGHT = 0
+local MOVE_STEP = 1000000
+local HITBOX_SIZE = 100
+local BLOCK_ENABLED = true
+local PREDICT_ENABLED = false
+local PREDICT_FACTOR = 0.20
+local immunePlayers = {}
+local hitboxOutlines = {}
+
+local autoAttackActive = true
+local M2_DURATION = 0.2
+local M1_DURATION = 1
+local COMBAT_COOLDOWN = 0
+
+local attackLoopActive = false
+local destroyLoopActive = false
+
+-- Destroy sphere & orbit
+local DESTROY_RADIUS = 6
+local DESTROY_SPEED = 0.1
+local DESTROY_CYCLE_TIME = 1.5
+local DESTROY_ORBIT_SPEED = 8
+local SPHERE_SPIN_SPEED = 1000
+local SPHERE_VERTICAL_DRIFT = 2.4
+local SPHERE_MIN_ELEVATION = -0.75
+local SPHERE_MAX_ELEVATION = 1.15
+local ORBIT_SPEED = 6
+local savedOrbitSpeed = ORBIT_SPEED
+local orbitAngle = 0
+local spherePhase = 0
+local spinAngle = 0
+
+--========================================================--
+-- PLAYER CACHE & LOOKUP
+--========================================================--
+local cachedPlayers = {}
+
+local function cachePlayer(plr)
+    cachedPlayers[plr.Name:lower()] = plr
+    if plr.DisplayName then
+        cachedPlayers[plr.DisplayName:lower()] = plr
+    end
+end
+
+local function uncachePlayer(plr)
+    cachedPlayers[plr.Name:lower()] = nil
+    if plr.DisplayName then
+        cachedPlayers[plr.DisplayName:lower()] = nil
+    end
+end
+
+for _, plr in ipairs(Players:GetPlayers()) do
+    cachePlayer(plr)
+end
+
+Players.PlayerAdded:Connect(function(plr)
+    cachePlayer(plr)
+    task.spawn(function()
+        while not plr.DisplayName do
+            task.wait(0.1)
+        end
+        cachePlayer(plr)
+    end)
+end)
+
+Players.PlayerRemoving:Connect(uncachePlayer)
+
+local function findPlayerByFuzzy(str)
+    if not str or str == "" then return nil end
+    str = str:lower()
+
+    for key, plr in pairs(cachedPlayers) do
+        if key:find(str, 1, true) then
+            return plr
+        end
+    end
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr.Name:lower():find(str, 1, true) or (plr.DisplayName and plr.DisplayName:lower():find(str, 1, true)) then
+            return plr
+        end
+    end
+
+    return nil
+end
+
+--========================================================--
+-- POSITION, SPAWN & SPECTATE HELPERS
+--========================================================--
+local function getBillboardAnchorPart(billboard, char)
+    if not billboard or not billboard:IsA("BillboardGui") or not billboard.Enabled then
+        return nil
+    end
+    if billboard.Adornee then
+        if billboard.Adornee:IsA("BasePart") and billboard.Adornee:IsDescendantOf(char) then
+            return billboard.Adornee
+        end
+        if billboard.Adornee:IsA("Attachment") and billboard.Adornee.Parent and billboard.Adornee.Parent:IsA("BasePart") then
+            return billboard.Adornee.Parent
+        end
+    end
+    if billboard.Parent and billboard.Parent:IsA("BasePart") and billboard.Parent:IsDescendantOf(char) then
+        return billboard.Parent
+    end
+    return nil
+end
+
+local function getFloatingNamePosition(target)
+    local char = target and target.Character
+    if not char then return nil end
+
+    for _, desc in ipairs(char:GetDescendants()) do
+        if desc:IsA("BillboardGui") then
+            local anchor = getBillboardAnchorPart(desc, char)
+            if anchor then
+                return anchor.Position + desc.StudsOffsetWorldSpace + Vector3.new(0, desc.StudsOffset.Y, 0)
+            end
+        end
+    end
+
+    local playerGui = player:FindFirstChildOfClass("PlayerGui")
+    if playerGui then
+        for _, desc in ipairs(playerGui:GetDescendants()) do
+            if desc:IsA("BillboardGui") then
+                local anchor = getBillboardAnchorPart(desc, char)
+                if anchor then
+                    return anchor.Position + desc.StudsOffsetWorldSpace + Vector3.new(0, desc.StudsOffset.Y, 0)
+                end
+            end
+        end
+    end
+
+    local head = char:FindFirstChild("Head")
+    if head and head:IsA("BasePart") then
+        return head.Position + NAME_PLATE_OFFSET
+    end
+
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if hrp then
+        return hrp.Position + NAME_PLATE_OFFSET + Vector3.new(0, 1.5, 0)
+    end
+
+    local ok, pos = pcall(function()
+        return char:GetPivot().Position
+    end)
+    return ok and (pos + NAME_PLATE_OFFSET + Vector3.new(0, 1.5, 0)) or nil
+end
+
+local function getTargetPosition(target)
+    return getFloatingNamePosition(target)
+end
+
+local function applySpawnCFrameToCharacter(char, cf)
+    if not char or not cf then return end
+    local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 5)
+    if not hrp then return end
+    pcall(function()
+        char:PivotTo(cf)
+        hrp.AssemblyLinearVelocity = Vector3.zero
+        hrp.AssemblyAngularVelocity = Vector3.zero
+    end)
+end
+
+local function stopSpawnTracker()
+    spawnTrackerToken += 1
+    spawnFollowActive = false
+    spawnFollowTarget = nil
+    spawnPointCFrame = nil
+end
+
+local function startSpawnTracker(target)
+    if not scriptActive or not target then return end
+    stopSpawnTracker()
+
+    spawnFollowActive = true
+    spawnFollowTarget = target
+    local token = spawnTrackerToken
+
+    local initialPos = getTargetPosition(target) or lastKnownTargetPos
+    if initialPos then
+        lastKnownTargetPos = initialPos
+        spawnPointCFrame = CFrame.new(initialPos + Vector3.new(0, FLOAT_HEIGHT, 0))
+    end
+
+    task.spawn(function()
+        while scriptActive and spawnFollowActive and spawnTrackerToken == token and spawnFollowTarget == target do
+            local pos = getTargetPosition(spawnFollowTarget) or lastKnownTargetPos
+            if pos then
+                lastKnownTargetPos = pos
+                spawnPointCFrame = CFrame.new(pos + Vector3.new(0, FLOAT_HEIGHT, 0))
+            end
+            task.wait(SPAWN_UPDATE_INTERVAL)
+        end
+    end)
+end
+
+local function getPlayerSpectatePart(targetPlr)
+    local tChar = targetPlr and targetPlr.Character
+    if not tChar then return nil end
+    return tChar:FindFirstChild("HumanoidRootPart")
+        or tChar:FindFirstChild("Head")
+        or tChar.PrimaryPart
+        or tChar:FindFirstChildWhichIsA("BasePart")
+end
+
+local function applySpectateSubject(targetPlr, force)
+    if not targetPlr then return end
+    local camera = workspace.CurrentCamera
+    if not camera then return end
+
+    if camera.CameraType ~= Enum.CameraType.Custom then
+        camera.CameraType = Enum.CameraType.Custom
+    end
+
+    local anchor = getPlayerSpectatePart(targetPlr)
+    if anchor and (force or camera.CameraSubject ~= anchor or lastSpectateSubject ~= anchor) then
+        camera.CameraSubject = anchor
+        lastSpectateSubject = anchor
+    end
+end
+
+local function startSpectating(targetPlr)
+    if not scriptActive or not targetPlr then return end
+    spectateTarget = targetPlr
+    lastSpectateSubject = nil
+
+    if spectateConnection then
+        spectateConnection:Disconnect()
+        spectateConnection = nil
+    end
+
+    applySpectateSubject(spectateTarget, true)
+
+    spectateConnection = RunService.RenderStepped:Connect(function()
+        if not scriptActive or not spectateTarget then
+            if spectateConnection then
+                spectateConnection:Disconnect()
+                spectateConnection = nil
+            end
+            return
+        end
+        applySpectateSubject(spectateTarget, false)
+    end)
+end
+
+local function stopSpectating()
+    spectateTarget = nil
+    lastSpectateSubject = nil
+    if spectateConnection then
+        spectateConnection:Disconnect()
+        spectateConnection = nil
+    end
+
+    local camera = workspace.CurrentCamera
+    if camera then
+        camera.CameraType = Enum.CameraType.Custom
+        local char = player.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        camera.CameraSubject = hum or hrp
+    end
+end
+
+player.CharacterAdded:Connect(function(newChar)
+    if not scriptActive then return end
+
+    if spawnFollowActive and spawnPointCFrame then
+        task.spawn(function()
+            applySpawnCFrameToCharacter(newChar, spawnPointCFrame)
+        end)
+    end
+
+    if spectateTarget then
+        lastSpectateSubject = nil
+        task.defer(function()
+            if scriptActive and spectateTarget then
+                applySpectateSubject(spectateTarget, true)
+            end
+        end)
+    else
+        local hum = newChar:WaitForChild("Humanoid", 5)
+        local camera = workspace.CurrentCamera
+        if camera and hum then
+            camera.CameraType = Enum.CameraType.Custom
+            camera.CameraSubject = hum
+        end
+    end
+end)
+
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+    if scriptActive and spectateTarget then
+        lastSpectateSubject = nil
+        applySpectateSubject(spectateTarget, true)
+    end
+end)
+
+--========================================================--
+-- NOCLIP, RAINBOW HITBOXES & MOVEMENT
+--========================================================--
+RunService.Stepped:Connect(function()
+    if not scriptActive then return end
+    local char = player.Character
+    if not char then return end
+    for _, part in ipairs(char:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.CanCollide = false
+        end
+    end
+end)
+
+local function getOrCreateOutline(plr, hrp)
+    local box = hitboxOutlines[plr]
+    if box and box.Parent then
+        box.Adornee = hrp
+        return box
+    end
+
+    local newBox = Instance.new("SelectionBox")
+    newBox.Name = "T21RainbowHitbox"
+    newBox.LineThickness = 0.04
+    newBox.SurfaceTransparency = 1
+    newBox.Adornee = hrp
+    newBox.Parent = CoreGui
+    hitboxOutlines[plr] = newBox
+    return newBox
+end
+
+local function clearHitboxOutlines()
+    for plr, box in pairs(hitboxOutlines) do
+        if box then
+            pcall(function() box:Destroy() end)
+        end
+        hitboxOutlines[plr] = nil
+    end
+end
+
+local function updateHitboxes(dt)
+    if not scriptActive then return end
+    rainbowHue = (rainbowHue + ((dt or 0.016) * 0.35)) % 1
+    local rainbowColor = Color3.fromHSV(rainbowHue, 1, 1)
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        local char = plr.Character
+        local hrp = char and char:FindFirstChild("HumanoidRootPart")
+        if hrp then
+            if plr ~= player and not immunePlayers[plr] then
+                hrp.Size = Vector3.new(HITBOX_SIZE, HITBOX_SIZE, HITBOX_SIZE)
+                local outline = getOrCreateOutline(plr, hrp)
+                outline.Color3 = rainbowColor
+            else
+                hrp.Size = Vector3.new(1, 4, 1)
+                if hitboxOutlines[plr] then
+                    hitboxOutlines[plr]:Destroy()
+                    hitboxOutlines[plr] = nil
+                end
+            end
+        elseif hitboxOutlines[plr] then
+            hitboxOutlines[plr]:Destroy()
+            hitboxOutlines[plr] = nil
+        end
+    end
+end
+
+local function smoothMove(hrp, targetPos, customCFrame)
+    if not scriptActive then return end
+    local delta = targetPos - hrp.Position
+    local dist = delta.Magnitude
+    if dist < 0.001 then
+        if customCFrame then
+            hrp.CFrame = customCFrame
+        end
+        return
+    end
+
+    local step = math.min(MOVE_STEP, dist)
+    local nextPos = hrp.Position + delta.Unit * step
+    hrp.CFrame = customCFrame or CFrame.new(nextPos)
+end
+
+local function getPredictedPosition(hrp, targetPos)
+    if not PREDICT_ENABLED then
+        return targetPos
+    end
+
+    local tHRP = attackTarget and attackTarget.Character and attackTarget.Character:FindFirstChild("HumanoidRootPart")
+    if tHRP then
+        local dist = (hrp.Position - targetPos).Magnitude
+        if dist <= 20 then
+            local horizVel = Vector3.new(tHRP.Velocity.X, 0, tHRP.Velocity.Z)
+            return targetPos + (horizVel * PREDICT_FACTOR)
+        end
+    end
+    return targetPos
+end
+
+local function destroyTargetPlayer(dt)
+    if not scriptActive or not destroyTarget then return end
+    local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+    local pos = getTargetPosition(destroyTarget) or lastKnownTargetPos
+    if not hrp or not pos then return end
+    lastKnownTargetPos = pos
+
+    orbitAngle += ORBIT_SPEED * dt
+    spherePhase += ORBIT_SPEED * SPHERE_VERTICAL_DRIFT * dt
+    spinAngle = (spinAngle + SPHERE_SPIN_SPEED * dt) % (math.pi * 2)
+
+    local wave = math.sin(spherePhase)
+    local elevation = SPHERE_MIN_ELEVATION + ((wave + 1) * 0.5) * (SPHERE_MAX_ELEVATION - SPHERE_MIN_ELEVATION)
+    local cosElev = math.cos(elevation)
+    local sinElev = math.sin(elevation)
+
+    local offset = Vector3.new(
+        math.cos(orbitAngle) * cosElev * DESTROY_RADIUS,
+        (sinElev * DESTROY_RADIUS) + FLOAT_HEIGHT,
+        math.sin(orbitAngle) * cosElev * DESTROY_RADIUS
+    )
+
+    local desiredPos = pos + offset
+    local spinCFrame = CFrame.new(desiredPos) * CFrame.Angles(spinAngle * 0.85, spinAngle, spinAngle * 0.65)
+    smoothMove(hrp, desiredPos, spinCFrame)
+end
+
+--========================================================--
+-- COMBAT & VOID LOOPS
+--========================================================--
+task.spawn(function()
+    while true do
+        if scriptActive and autoAttackActive then
+            local m2Start = tick()
+            while scriptActive and autoAttackActive and (tick() - m2Start) < M2_DURATION do
+                pcall(function()
+                    ReplicatedStorage.CombatRemote:FireServer("M2")
+                end)
+                task.wait(COMBAT_COOLDOWN)
+            end
+
+            local m1Start = tick()
+            while scriptActive and autoAttackActive and (tick() - m1Start) < M1_DURATION do
+                pcall(function()
+                    ReplicatedStorage.CombatRemote:FireServer("M1")
+                end)
+                task.wait(COMBAT_COOLDOWN)
+            end
+        else
+            task.wait(0.05)
+        end
+    end
+end)
+
+task.spawn(function()
+    while true do
+        if scriptActive and BLOCK_ENABLED then
+            ReplicatedStorage.CombatRemote:FireServer("Block")
+            task.wait(0)
+            ReplicatedStorage.CombatRemote:FireServer("Block")
+        end
+        task.wait(0)
+    end
+end)
+
+local function moveToVoidQuickly()
+    if not scriptActive then return end
+    local localChar = player.Character or player.CharacterAdded:Wait()
+    local rootPart = localChar:WaitForChild("HumanoidRootPart", 5)
+    if not rootPart then return end
+
+    if localChar:FindFirstChild("VoidRunning") then
+        localChar.VoidRunning:Destroy()
+    end
+
+    local marker = Instance.new("BoolValue")
+    marker.Name = "VoidRunning"
+    marker.Parent = localChar
+
+    for _, part in ipairs(localChar:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.CanCollide = false
+        end
+    end
+
+    local fallSpeed = 2000
+    local connection
+    connection = RunService.RenderStepped:Connect(function(deltaTime)
+        if not scriptActive or not localChar or not localChar.Parent or not rootPart.Parent or not marker.Parent then
+            if connection then connection:Disconnect() end
+            return
+        end
+
+        localChar:PivotTo(localChar:GetPivot() - Vector3.new(0, fallSpeed * deltaTime, 0))
+        rootPart.AssemblyLinearVelocity = Vector3.new(0, -fallSpeed, 0)
+
+        if rootPart.Position.Y < -500 then
+            if connection then connection:Disconnect() end
+            marker:Destroy()
+        end
+    end)
+
+    task.wait(0.6)
+end
+
+local function stopFollowing()
+    loopToken += 1
+    stopSpawnTracker()
+    if followConnection then
+        followConnection:Disconnect()
+        followConnection = nil
+    end
+    stopSpectating()
+    clearHitboxOutlines()
+    mode = "stop"
+    attackTarget = nil
+    destroyTarget = nil
+    attackLoopActive = false
+    destroyLoopActive = false
+    ORBIT_SPEED = savedOrbitSpeed
+end
+
+local function startFollowing()
+    if not scriptActive then return end
+    if followConnection then followConnection:Disconnect() end
+
+    followConnection = RunService.Heartbeat:Connect(function()
+        if not scriptActive then
+            if followConnection then followConnection:Disconnect() end
+            return
+        end
+
+        local now = tick()
+        local dt = now - lastTick
+        lastTick = now
+
+        if panicMode then return end
+        local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+
+        updateHitboxes(dt)
+
+        if mode == "destroy" and destroyTarget then
+            destroyTargetPlayer(dt)
+            task.wait(DESTROY_SPEED)
+            return
+        end
+
+        if mode == "attack" and attackTarget then
+            local namePos = getTargetPosition(attackTarget)
+            if namePos then
+                lastKnownTargetPos = namePos
+                smoothMove(hrp, getPredictedPosition(hrp, namePos) + Vector3.new(0, FLOAT_HEIGHT, 0))
+            elseif lastKnownTargetPos then
+                smoothMove(hrp, lastKnownTargetPos + Vector3.new(0, FLOAT_HEIGHT, 0))
+            end
+            return
+        end
+
+        if mode == "idle" and player.Character then
+            local pHRP = player.Character:FindFirstChild("HumanoidRootPart")
+            if pHRP then
+                smoothMove(hrp, pHRP.Position + Vector3.new(0, FLOAT_HEIGHT, 8))
+            end
+        end
+    end)
+end
+
+local function runCustomAttackLoop(target)
+    if not target then return end
+
+    loopToken += 1
+    local myToken = loopToken
+
+    if followConnection then
+        followConnection:Disconnect()
+        followConnection = nil
+    end
+
+    destroyLoopActive = false
+    attackLoopActive = true
+    attackTarget = target
+    destroyTarget = nil
+    mode = "attack"
+    lastKnownTargetPos = getTargetPosition(target) or lastKnownTargetPos
+    startSpawnTracker(target)
+    startSpectating(target)
+
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.Health = 0
+    end
+
+    local newChar = player.CharacterAdded:Wait()
+    if not scriptActive or not attackLoopActive or loopToken ~= myToken or attackTarget ~= target then return end
+
+    task.wait(0)
+    if spawnFollowActive and spawnPointCFrame then
+        applySpawnCFrameToCharacter(newChar, spawnPointCFrame)
+    end
+    moveToVoidQuickly()
+    if not scriptActive or not attackLoopActive or loopToken ~= myToken or attackTarget ~= target then return end
+
+    while scriptActive and attackLoopActive and loopToken == myToken and attackTarget == target do
+        startFollowing()
+
+        local elapsed = 0
+        while elapsed < 3.5 and scriptActive and attackLoopActive and loopToken == myToken and attackTarget == target do
+            task.wait(0.1)
+            elapsed += 0.1
+        end
+
+        if not scriptActive or not attackLoopActive or loopToken ~= myToken or attackTarget ~= target then break end
+        if followConnection then followConnection:Disconnect() end
+        moveToVoidQuickly()
+    end
+end
+
+local function runCustomDestroyLoop(target)
+    if not target then return end
+
+    loopToken += 1
+    local myToken = loopToken
+
+    if followConnection then
+        followConnection:Disconnect()
+        followConnection = nil
+    end
+
+    attackLoopActive = false
+    destroyLoopActive = true
+    attackTarget = nil
+    destroyTarget = target
+    savedOrbitSpeed = ORBIT_SPEED
+    ORBIT_SPEED = DESTROY_ORBIT_SPEED
+    mode = "destroy"
+    lastKnownTargetPos = getTargetPosition(target) or lastKnownTargetPos
+    startSpawnTracker(target)
+    startSpectating(target)
+
+    local char = player.Character
+    if char and char:FindFirstChild("Humanoid") then
+        char.Humanoid.Health = 0
+    end
+
+    local newChar = player.CharacterAdded:Wait()
+    if not scriptActive or not destroyLoopActive or loopToken ~= myToken or destroyTarget ~= target then return end
+
+    task.wait(0)
+    if spawnFollowActive and spawnPointCFrame then
+        applySpawnCFrameToCharacter(newChar, spawnPointCFrame)
+    end
+    moveToVoidQuickly()
+    if not scriptActive or not destroyLoopActive or loopToken ~= myToken or destroyTarget ~= target then return end
+
+    while scriptActive and destroyLoopActive and loopToken == myToken and destroyTarget == target do
+        startFollowing()
+
+        local elapsed = 0
+        while elapsed < DESTROY_CYCLE_TIME and scriptActive and destroyLoopActive and loopToken == myToken and destroyTarget == target do
+            task.wait(0.1)
+            elapsed += 0.1
+        end
+
+        if not scriptActive or not destroyLoopActive or loopToken ~= myToken or destroyTarget ~= target then break end
+        if followConnection then followConnection:Disconnect() end
+        moveToVoidQuickly()
+    end
+end
+
+--========================================================--
+-- COMMAND HANDLER
+--========================================================--
+local function runCommand(cmd)
+    if not scriptActive then return end
+    lastCommand = cmd
+
+    if cmd.type == "idle" then
+        attackLoopActive = false
+        destroyLoopActive = false
+        stopSpawnTracker()
+        stopSpectating()
+        ORBIT_SPEED = savedOrbitSpeed
+        mode = "idle"
+        startFollowing()
+
+    elseif cmd.type == "attack" then
+        if cmd.target then
+            task.spawn(function() runCustomAttackLoop(cmd.target) end)
+        end
+
+    elseif cmd.type == "destroy" then
+        if cmd.target then
+            task.spawn(function() runCustomDestroyLoop(cmd.target) end)
+        end
+
+    elseif cmd.type == "stop" then
+        stopFollowing()
+
+    elseif cmd.type == "height" then
+        if cmd.val then
+            FLOAT_HEIGHT = cmd.val
+        end
+
+    elseif cmd.type == "hitbox" then
+        if cmd.val then
+            HITBOX_SIZE = cmd.val
+            updateHitboxes(0.016)
+        end
+
+    elseif cmd.type == "block" then
+        BLOCK_ENABLED = cmd.val
+
+    elseif cmd.type == "autoattack" then
+        autoAttackActive = cmd.val
+    end
+end
+
+--========================================================--
+-- GUI BUILDER (TWO-SIDE MOBILE RECTANGLE + WEAPON MENU + BALL)
+--========================================================--
+local function createScreenGui()
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "T21TwoSideGui"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+    gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+    local ok = pcall(function() gui.Parent = CoreGui end)
+    if not ok then
+        gui.Parent = player:WaitForChild("PlayerGui")
+    end
+    return gui
+end
+
+local function makeLockedPrefixRow(parent, order, prefixText, defaultText, isNumber, defaultNum, onChange)
+    local row = Instance.new("Frame")
+    row.Size = UDim2.new(1, 0, 0, 28)
+    row.BackgroundColor3 = Color3.fromRGB(36, 40, 50)
+    row.BorderSizePixel = 0
+    row.LayoutOrder = order
+    row.Parent = parent
+    Instance.new("UICorner", row).CornerRadius = UDim.new(0, 5)
+
+    local prefixLbl = Instance.new("TextLabel")
+    prefixLbl.Size = UDim2.new(0, 58, 1, 0)
+    prefixLbl.Position = UDim2.fromOffset(6, 0)
+    prefixLbl.BackgroundTransparency = 1
+    prefixLbl.TextColor3 = Color3.fromRGB(165, 175, 195)
+    prefixLbl.Font = Enum.Font.GothamBold
+    prefixLbl.TextSize = 10
+    prefixLbl.TextXAlignment = Enum.TextXAlignment.Left
+    prefixLbl.Text = prefixText
+    prefixLbl.Parent = row
+
+    local box = Instance.new("TextBox")
+    box.Size = UDim2.new(1, -68, 1, 0)
+    box.Position = UDim2.fromOffset(64, 0)
+    box.BackgroundTransparency = 1
+    box.TextColor3 = Color3.fromRGB(255, 255, 255)
+    box.PlaceholderText = isNumber and tostring(defaultNum) or "target"
+    box.PlaceholderColor3 = Color3.fromRGB(120, 128, 145)
+    box.Font = Enum.Font.Gotham
+    box.TextSize = 11
+    box.TextXAlignment = Enum.TextXAlignment.Left
+    box.Text = defaultText
+    box.ClearTextOnFocus = false
+    box.Parent = row
+
+    if onChange then
+        box:GetPropertyChangedSignal("Text"):Connect(function()
+            if isNumber then
+                local n = tonumber(box.Text)
+                if n then
+                    onChange(n)
+                elseif box.Text == "" then
+                    onChange(defaultNum)
+                end
+            else
+                onChange(box.Text)
+            end
+        end)
+
+        box.FocusLost:Connect(function()
+            if isNumber then
+                local n = tonumber(box.Text)
+                if n then
+                    box.Text = tostring(n)
+                    onChange(n)
+                else
+                    box.Text = tostring(defaultNum)
+                    onChange(defaultNum)
+                end
+            else
+                onChange(box.Text)
+            end
+        end)
+    end
+
+    return box
+end
+
+local function makeButton(parent, order, text, bgColor, onClick)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, 0, 0, 22)
+    btn.BackgroundColor3 = bgColor
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 10
+    btn.Text = text
+    btn.LayoutOrder = order
+    btn.Parent = parent
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 5)
+
+    btn.MouseButton1Click:Connect(onClick)
+    return btn
+end
+
+local function bindDraggableBall(ballBtn, onTap)
+    local dragging = false
+    local moved = 0
+    local startInputPos = Vector2.zero
+    local startBallPos = ballBtn.Position
+
+    ballBtn.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            moved = 0
+            startInputPos = Vector2.new(input.Position.X, input.Position.Y)
+            startBallPos = ballBtn.Position
+        end
+    end)
+
+    ballBtn.InputChanged:Connect(function(input)
+        if not dragging then return end
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            local nowPos = Vector2.new(input.Position.X, input.Position.Y)
+            local delta = nowPos - startInputPos
+            moved = math.max(moved, delta.Magnitude)
+            ballBtn.Position = UDim2.new(
+                startBallPos.X.Scale,
+                startBallPos.X.Offset + delta.X,
+                startBallPos.Y.Scale,
+                startBallPos.Y.Offset + delta.Y
+            )
+        end
+    end)
+
+    ballBtn.InputEnded:Connect(function(input)
+        if not dragging then return end
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = false
+            if moved <= 6 then
+                onTap()
+            end
+        end
+    end)
+end
+
+local function buildGui()
+    local gui = createScreenGui()
+
+    -- Centered two-sided mobile rectangle
+    local panel = Instance.new("Frame")
+    panel.Name = "TwoSidePanel"
+    panel.AnchorPoint = Vector2.new(0.5, 0.5)
+    panel.Position = UDim2.fromScale(0.5, 0.5)
+    panel.Size = UDim2.fromOffset(316, 178)
+    panel.BackgroundColor3 = Color3.fromRGB(22, 24, 30)
+    panel.BorderSizePixel = 0
+    panel.Parent = gui
+    Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 6)
+
+    -- Left side: hitbox = 100, height = 0, name =
+    local leftSide = Instance.new("Frame")
+    leftSide.Name = "LeftSide"
+    leftSide.Size = UDim2.new(0.52, -9, 1, -12)
+    leftSide.Position = UDim2.fromOffset(6, 6)
+    leftSide.BackgroundTransparency = 1
+    leftSide.Parent = panel
+
+    local leftLayout = Instance.new("UIListLayout")
+    leftLayout.Padding = UDim.new(0, 6)
+    leftLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    leftLayout.Parent = leftSide
+
+    -- Right side: Stop, Attack, Destroy, Block, AutoAttack, Weapon
+    local rightSide = Instance.new("Frame")
+    rightSide.Name = "RightSide"
+    rightSide.Size = UDim2.new(0.48, -9, 1, -12)
+    rightSide.Position = UDim2.new(0.52, 3, 0, 6)
+    rightSide.BackgroundTransparency = 1
+    rightSide.Parent = panel
+
+    local rightLayout = Instance.new("UIListLayout")
+    rightLayout.Padding = UDim.new(0, 3)
+    rightLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    rightLayout.Parent = rightSide
+
+    -- Weapon option popup beside panel
+    local weaponMenu = Instance.new("ScrollingFrame")
+    weaponMenu.Name = "WeaponMenu"
+    weaponMenu.Size = UDim2.fromOffset(116, 178)
+    weaponMenu.Position = UDim2.new(1, 6, 0, 0)
+    weaponMenu.BackgroundColor3 = Color3.fromRGB(22, 24, 30)
+    weaponMenu.BorderSizePixel = 0
+    weaponMenu.ScrollBarThickness = 3
+    weaponMenu.Visible = false
+    weaponMenu.ZIndex = 15
+    weaponMenu.Parent = panel
+    Instance.new("UICorner", weaponMenu).CornerRadius = UDim.new(0, 6)
+
+    local weaponPad = Instance.new("UIPadding")
+    weaponPad.PaddingTop = UDim.new(0, 5)
+    weaponPad.PaddingBottom = UDim.new(0, 5)
+    weaponPad.PaddingLeft = UDim.new(0, 5)
+    weaponPad.PaddingRight = UDim.new(0, 5)
+    weaponPad.Parent = weaponMenu
+
+    local weaponLayout = Instance.new("UIListLayout")
+    weaponLayout.Padding = UDim.new(0, 3)
+    weaponLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    weaponLayout.Parent = weaponMenu
+
+    -- Outside top-right X button
+    local closeBtn = Instance.new("TextButton")
+    closeBtn.Name = "OutsideCloseX"
+    closeBtn.AnchorPoint = Vector2.new(1, 0)
+    closeBtn.Position = UDim2.new(1, 6, 0, -28)
+    closeBtn.Size = UDim2.fromOffset(24, 24)
+    closeBtn.BackgroundColor3 = Color3.fromRGB(178, 42, 48)
+    closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    closeBtn.Font = Enum.Font.GothamBold
+    closeBtn.TextSize = 13
+    closeBtn.Text = "X"
+    closeBtn.ZIndex = 10
+    closeBtn.Parent = panel
+    Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 5)
+
+    -- Small movable ball
+    local ballBtn = Instance.new("TextButton")
+    ballBtn.Name = "MovableBall"
+    ballBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+    ballBtn.Position = UDim2.fromScale(0.5, 0.5)
+    ballBtn.Size = UDim2.fromOffset(42, 42)
+    ballBtn.BackgroundColor3 = Color3.fromRGB(32, 36, 46)
+    ballBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ballBtn.Font = Enum.Font.GothamBold
+    ballBtn.TextSize = 11
+    ballBtn.Text = SCRIPT_PREFIX
+    ballBtn.Visible = false
+    ballBtn.ZIndex = 20
+    ballBtn.Parent = gui
+    Instance.new("UICorner", ballBtn).CornerRadius = UDim.new(1, 0)
+
+    closeBtn.MouseButton1Click:Connect(function()
+        weaponMenu.Visible = false
+        panel.Visible = false
+        ballBtn.Visible = true
+    end)
+
+    bindDraggableBall(ballBtn, function()
+        ballBtn.Visible = false
+        panel.Visible = true
+    end)
+
+    -- Left side locked-prefix inputs
+    makeLockedPrefixRow(leftSide, 1, "hitbox =", tostring(HITBOX_SIZE), true, 100, function(n)
+        runCommand({ type = "hitbox", val = n })
+    end)
+
+    makeLockedPrefixRow(leftSide, 2, "height =", tostring(FLOAT_HEIGHT), true, 0, function(n)
+        runCommand({ type = "height", val = n })
+    end)
+
+    local nameBox = makeLockedPrefixRow(leftSide, 3, "name =", "", false, 0, nil)
+
+    local function getTarget()
+        return findPlayerByFuzzy(nameBox.Text)
+    end
+
+    -- Right side controls
+    makeButton(rightSide, 1, "Stop", Color3.fromRGB(52, 56, 68), function()
+        runCommand({ type = "stop" })
+    end)
+
+    makeButton(rightSide, 2, "Attack", Color3.fromRGB(52, 56, 68), function()
+        runCommand({ type = "attack", target = getTarget() })
+    end)
+
+    makeButton(rightSide, 3, "Destroy", Color3.fromRGB(52, 56, 68), function()
+        runCommand({ type = "destroy", target = getTarget() })
+    end)
+
+    local blockBtn
+    local function syncBlock()
+        blockBtn.Text = BLOCK_ENABLED and "Block: ON" or "Block: OFF"
+        blockBtn.BackgroundColor3 = BLOCK_ENABLED and Color3.fromRGB(34, 139, 72) or Color3.fromRGB(178, 42, 48)
+    end
+    blockBtn = makeButton(rightSide, 4, "", Color3.fromRGB(34, 139, 72), function()
+        runCommand({ type = "block", val = not BLOCK_ENABLED })
+        syncBlock()
+    end)
+    syncBlock()
+
+    local autoAtkBtn
+    local function syncAutoAtk()
+        autoAtkBtn.Text = autoAttackActive and "AutoAttack: ON" or "AutoAttack: OFF"
+        autoAtkBtn.BackgroundColor3 = autoAttackActive and Color3.fromRGB(34, 139, 72) or Color3.fromRGB(178, 42, 48)
+    end
+    autoAtkBtn = makeButton(rightSide, 5, "", Color3.fromRGB(34, 139, 72), function()
+        runCommand({ type = "autoattack", val = not autoAttackActive })
+        syncAutoAtk()
+    end)
+    syncAutoAtk()
+
+    local weaponBtn
+    local function syncWeaponBtnLabel()
+        if ENABLED and ITEM_NAME ~= "" and ITEM_NAME ~= "name" then
+            weaponBtn.Text = "Weapon: " .. ITEM_NAME
+        else
+            weaponBtn.Text = "Weapon"
+        end
+    end
+
+    weaponBtn = makeButton(rightSide, 6, "Weapon", Color3.fromRGB(48, 82, 130), function()
+        weaponMenu.Visible = not weaponMenu.Visible
+    end)
+
+    for idx, optName in ipairs(WEAPON_OPTIONS) do
+        local optBtn = makeButton(weaponMenu, idx, optName, Color3.fromRGB(36, 40, 50), function()
+            selectWeaponOption(optName)
+            syncWeaponBtnLabel()
+            weaponMenu.Visible = false
+        end)
+        optBtn.Size = UDim2.new(1, 0, 0, 22)
+    end
+
+    weaponLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+        weaponMenu.CanvasSize = UDim2.fromOffset(0, weaponLayout.AbsoluteContentSize.Y + 10)
+    end)
+end
+
+buildGui()
